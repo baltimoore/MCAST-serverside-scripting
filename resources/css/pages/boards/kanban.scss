@@ -1,0 +1,35 @@
+@use '../../variables' as *;
+
+
+.board-title {
+  display: block;
+  border-bottom: 1px solid $color-brand-dark;
+}
+
+#board {
+  flex-grow: 1;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: $p-2 0;
+
+  .col-title {
+    flex: 0 1;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 $p-2;
+    gap: $gap;
+    flex:0 0 19rem;
+
+    border: $border-style;
+    border-right-width: 1px;
+
+    &:last-child { border: 0 }
+  }
+}

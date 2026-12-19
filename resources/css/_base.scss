@@ -29,8 +29,10 @@ body {
 }
 
 main {
+  flex-direction: column;
   flex-grow: 1;
   width: 100%;
+  padding: $p-2;
 }
 
 a {
