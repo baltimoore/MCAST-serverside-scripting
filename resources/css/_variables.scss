@@ -1,6 +1,7 @@
 $color-brand-a: #f472b6;
 $color-brand-b: #06b6d4;
 $color-brand-dark: #1e293b; /* for text colors */
+$color-card: #fff;
 
 $color-text: #101828;
 $color-muted: #6a7282;
@@ -10,5 +11,13 @@ $font-family-base: sans-serif;
 $font-family-heading: serif;
 
 $font-size-base: 16px;
+$font-size-xs: calc($font-size-base * 0.75);
+$font-size-sm: calc($font-size-base * 0.875);
+$font-size-lg: calc($font-size-base * 1.125);
+$font-size-xl: calc($font-size-base * 1.25);
+$font-size-2xl:calc($font-size-base * 1.5);
+$font-size-3xl:calc($font-size-base * 1.875);
+$font-size-4xl:calc($font-size-base * 2.25);
 
 $border-style: 0 solid #d1d5dc;
+$border-radius: 0.5rem;
