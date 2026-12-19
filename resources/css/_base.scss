@@ -35,37 +35,19 @@ main {
   padding: $p-2;
 }
 
-a {
-  color: $color-brand-b;
-}
+a { color: $color-brand-b }
 
 /* stolen utility classes from Tailwind and Bootstrap */
 .container {
   display: flex;
-
   width: 100%;
-
-  @media (width >=40rem) {
-    max-width: 40rem
-  }
-
-  @media (width >=48rem) {
-    max-width: 48rem
-  }
-
-  @media (width >=64rem) {
-    max-width: 64rem
-  }
-
-  @media (width >=80rem) {
-    max-width: 80rem
-  }
-
-  @media (width >=96rem) {
-    max-width: 96rem
-  }
-
   margin-inline: auto;
+
+  @media (width >=40rem) { max-width: 40rem }
+  @media (width >=48rem) { max-width: 48rem }
+  @media (width >=64rem) { max-width: 64rem }
+  @media (width >=80rem) { max-width: 80rem }
+  @media (width >=96rem) { max-width: 96rem }
 }
 
 .transition-colors {
@@ -74,10 +56,5 @@ a {
   transition-duration: 150ms;
 }
 
-.text-sm {
-  font-size: 0.8rem
-}
-
-.text-lg {
-  font-size: 1.2rem
-}
+.text-sm { font-size: 0.8rem }
+.text-lg { font-size: 1.2rem }

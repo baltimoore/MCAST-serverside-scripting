@@ -5,10 +5,7 @@
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: left;
-  gap: 2rem;
-  padding: 2rem;
+  gap: $gap;
 
-  >* {
-    text-decoration: none;
-  }
+  >* { text-decoration: none }
 }

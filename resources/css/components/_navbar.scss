@@ -13,9 +13,7 @@
     height: 4rem;
   }
 
-  a {
-    text-decoration: none
-  }
+  a { text-decoration: none }
 
   .logo {
     display: flex;
@@ -36,13 +34,8 @@
     /* This is for the fancy text coloring */
     &:hover {
       >span {
-        :first-child {
-          color: $color-brand-a
-        }
-
-        :last-child {
-          color: $color-brand-b
-        }
+        :first-child { color: $color-brand-a }
+        :last-child  { color: $color-brand-b }
       }
     }
   }
@@ -53,11 +46,7 @@
 
     >a {
       color: $color-text;
-
-      &:hover {
-        color: $color-brand-b
-      }
+      &:hover { color: $color-brand-b }
     }
-
   }
 }
