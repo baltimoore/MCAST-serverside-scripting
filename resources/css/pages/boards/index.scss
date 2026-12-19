@@ -1,11 +1,15 @@
 @use '../../variables' as *;
 
 #board-control {
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap:$p-1;
 
   .btn { font-weight:bold }
 }
+
+#searchbar {flex: 0 0 100%}
 
 #board-collection {
   flex-direction: row;

@@ -9,7 +9,9 @@
         </a>
 
         <button type="submit" class="btn btn-yes">+ Add board</button>
+        <input type="text" name="search" id="searchbar">
     </section>
+
 
     <section id="board-collection" class="container">
     @foreach ([
