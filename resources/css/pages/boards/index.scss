@@ -1,0 +1,14 @@
+@use '../../variables' as *;
+
+#board-collection {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: left;
+  gap: 2rem;
+  padding: 2rem;
+
+  >* {
+    text-decoration: none;
+  }
+}
