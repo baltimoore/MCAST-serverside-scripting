@@ -14,15 +14,15 @@ order columns determine placement
 
 ## Controllers
 
-two.
+one.
 
 <details><summary>see more</summary>
 
-- initial `Controller` for home/landing page.
+- home/landing page is hardcoded in `routes/web.php`.
 
 |URI|HTTP protocol|Method name|Description|
 |---|-------------|-----------|-----------|
-|[/]()|**`GET`**|`index()`|homepage.|
+|[/]()|**`GET`**|--|homepage.|
 
 - `BoardController`, responsible for all CRUD queries over HTTP.
 

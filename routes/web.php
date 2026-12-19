@@ -14,5 +14,23 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    return view('index');
+})->name('index');
+
+Route::get('/boards', function () {}
+)->name('boards.index');
+
+Route::post('/boards/new', function () {}
+)->name('boards.create');
+
+Route::get('/boards/{id}', function () {}
+)->name('boards.kanban');
+
+Route::get('/boards/{id}/edit', function () {}
+)->name('boards.edit');
+
+Route::put('/boards/{id}', function () {}
+)->name('boards.update');
+
+Route::delete('/boards/{id}', function () {}
+)->name('boards.delete');
