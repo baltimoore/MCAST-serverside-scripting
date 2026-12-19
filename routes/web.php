@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BoardController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -17,20 +18,20 @@ Route::get('/', function () {
     return view('index');
 })->name('index');
 
-Route::get('/boards', function () {}
+Route::get('/boards',           [BoardController::class, 'index']
 )->name('boards.index');
 
-Route::post('/boards/new', function () {}
+Route::post('/boards/new',      [BoardController::class, 'create']
 )->name('boards.create');
 
-Route::get('/boards/{id}', function () {}
+Route::get('/boards/{id}',      [BoardController::class, 'kanban']
 )->name('boards.kanban');
 
-Route::get('/boards/{id}/edit', function () {}
+Route::get('/boards/{id}/edit', [BoardController::class, 'edit']
 )->name('boards.edit');
 
-Route::put('/boards/{id}', function () {}
+Route::put('/boards/{id}',      [BoardController::class, 'update']
 )->name('boards.update');
 
-Route::delete('/boards/{id}', function () {}
+Route::delete('/boards/{id}',   [BoardController::class, 'delete']
 )->name('boards.delete');
