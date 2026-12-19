@@ -1,0 +1,52 @@
+@use '../variables' as *;
+
+#topnav {
+  background: #fff;
+  border: $border-style;
+  border-bottom-width: 1px;
+
+  .container {
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 1rem;
+    height: 4rem;
+  }
+
+  a { text-decoration: none }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    >img {
+      height: 2.5rem;
+      width: auto;
+    }
+
+    >span {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: $color-text;
+    }
+
+    /* This is for the fancy text coloring */
+    &:hover {
+      >span {
+        :first-child { color: $color-brand-a }
+        :last-child  { color: $color-brand-b }
+      }
+    }
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+
+    >a {
+      color: $color-text;
+      &:hover { color: $color-brand-b }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+@use 'variables' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-width: 0;
+}
+
+html {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  color: $color-text;
+  background: $color-background;
+  margin: 0;
+  padding: 0;
+  border: 0
+}
+
+body {
+  /* antialiased comes from Tailwind */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-fotus-smoothing: grayscale;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex-direction: column;
+  flex-grow: 1;
+  width: 100%;
+  padding: $p-2;
+  gap:$gap
+}
+
+a { color: $color-brand-b }
+
+/* stolen utility classes from Tailwind and Bootstrap */
+.container {
+  display: flex;
+  width: 100%;
+  margin-inline: auto;
+
+  @media (width >=40rem) { max-width: 40rem }
+  @media (width >=48rem) { max-width: 48rem }
+  @media (width >=64rem) { max-width: 64rem }
+  @media (width >=80rem) { max-width: 80rem }
+  @media (width >=96rem) { max-width: 96rem }
+}
+
+.transition-colors {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.text-sm { font-size: 0.8rem }
+.text-lg { font-size: 1.2rem }

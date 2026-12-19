@@ -1,0 +1,47 @@
+@use '../variables' as *;
+
+.card {
+  height: 15rem;
+  width: 15rem;
+  $padding: 0.5rem;
+  padding: $padding;
+  border-radius: $border-radius;
+
+  background-color: $color-card;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  transition: transform 0.2s ease,
+  box-shadow 0.2s ease;
+
+  &:hover {
+    transform: scale(1.03) rotate(3deg);
+    box-shadow: 0 .7rem 1rem rgba(0, 0, 0, 0.3);
+  }
+
+  .title {
+    display: flex;
+    flex: 1 0;
+    align-items: center;
+    justify-content: center;
+
+    color: $color-brand-dark;
+    font-size: $font-size-2xl;
+    font-weight: bold;
+    font-style: italic;
+    text-align: center;
+  }
+
+  .details {
+    color: $color-muted;
+    text-transform: lowercase;
+    font-style: italic;
+    text-align: right;
+
+    position: absolute;
+    bottom: $padding;
+    right: $padding;
+  }
+}

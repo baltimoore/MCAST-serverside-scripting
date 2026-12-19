@@ -1,0 +1,11 @@
+@use '../variables' as *;
+
+footer {
+  background: #fff;
+  border: $border-style;
+  border-top-width: 1px;
+
+  padding-block: 1rem;
+  text-align: center;
+  color: $color-muted;
+}

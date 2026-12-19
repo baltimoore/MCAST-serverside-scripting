@@ -17,6 +17,7 @@ KindBahn is an attempt of a basic kanban board, developed on Laravel 10 and MySQ
 Make sure you have the following on your machine (or wherever you're running this)
 
 - PHP v8.2^
+- Node v20.0^
 - Composer (for initial package setup)
 - a MySQL server
 
