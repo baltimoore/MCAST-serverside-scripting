@@ -3,6 +3,13 @@
         @vite('resources/css/pages/boards/kanban.scss')
     @endpush
 
+    <section id="board-control" class="container">
+        <a class="back" href="{{ route('boards.index') }}">
+            <span aria-hidden="true">←</span> Back to board list
+        </a>
+        <a class="btn btn-warn" href="{{ route('boards.edit', 0) }}">Edit board</a>
+    </section>
+
     <h1 class="board-title">Kanban board</h1>
     <section id="board" class="container">
 

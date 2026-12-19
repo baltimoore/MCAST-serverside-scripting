@@ -1,16 +1,22 @@
 @use '../../variables' as *;
 
+#board-control {
+  justify-content: space-between;
+  align-items: center;
+
+  .btn { font-weight:bold }
+}
 
 .board-title {
   display: block;
   border-bottom: 1px solid $color-brand-dark;
+  margin: 0;
 }
 
 #board {
   flex-grow: 1;
   flex-wrap: nowrap;
   overflow-x: auto;
-  padding: $p-2 0;
 
   .col-title {
     flex: 0 1;

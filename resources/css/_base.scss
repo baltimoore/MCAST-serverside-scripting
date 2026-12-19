@@ -33,6 +33,7 @@ main {
   flex-grow: 1;
   width: 100%;
   padding: $p-2;
+  gap:$gap
 }
 
 a { color: $color-brand-b }

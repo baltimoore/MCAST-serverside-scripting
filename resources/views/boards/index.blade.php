@@ -3,6 +3,14 @@
         @vite('resources/css/pages/boards/index.scss')
     @endpush
 
+    <section id="board-control" class="container">
+        <a class="back" href="{{ route('index') }}">
+            <span aria-hidden="true">←</span> Return home
+        </a>
+
+        <button type="submit" class="btn btn-yes">+ Add board</button>
+    </section>
+
     <section id="board-collection" class="container">
     @foreach ([
         ['id' => 0, 'updated_at' => now()->subHours(2), 'title' => "Funeh board title"],
