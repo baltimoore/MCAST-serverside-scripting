@@ -1,0 +1,53 @@
+@use '../variables' as *;
+
+select,
+input,
+textarea {
+  --in-bord: #{$color-brand-dark};
+  --in-outl: #{$color-brand-b};
+
+  color: $color-brand-dark;
+  background-color: $color-card;
+  border: 1px solid var(--in-bord);
+
+  display: inline-flex;
+  align-items: center;
+  flex: 1 0;
+  padding: 0.5rem 0.875rem;
+  height: $form-element-height;
+  border-radius: $border-radius;
+  font-size: $font-size-base;
+  line-height: 1.25;
+  transition:
+    border-color 0.2s ease,
+    outline 0.2s ease;
+
+  &:focus-visible {
+    border-color: transparent;
+    outline: 2px solid var(--in-outl);
+    outline-offset: 0;
+  }
+
+  &.invalid {
+    --in-bord: #dc2626;
+    --in-outl: #dc2626;
+  }
+}
+
+select {
+  // custom selector
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding-right: 2em;
+	background:
+    url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e")
+    no-repeat right .75rem center/8px 10px;
+  background-color: $color-card;
+}
+
+textarea {
+  flex:unset;
+  resize: vertical;
+  min-height: calc(2.5 * $form-element-height);
+}
