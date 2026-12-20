@@ -25,9 +25,10 @@ class BoardController extends Controller
         return view('boards.kanban', compact('board'));
     }
 
-    function edit()
+    function edit(int $boardId)
     {
-        return view('boards.edit');
+        $board = Board::findOrFail($boardId);
+        return view('boards.edit', compact('board'));
     }
 
     /**
