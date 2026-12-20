@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 $color-brand-a: #f472b6;
 $color-brand-b: #06b6d4;
 $color-brand-dark: #1e293b; /* for text colors */
@@ -6,6 +8,12 @@ $color-card: #fff;
 $color-text: #101828;
 $color-muted: #6a7282;
 $color-background: #f3f4f6;
+
+$color-green: #16a34a;
+$color-red:   #dc2626;
+$color-orange:#f59e0b;
+
+$color-red-light: color.mix($color-red, #fff, 30%);
 
 $font-family-base: sans-serif;
 $font-family-heading: serif;
