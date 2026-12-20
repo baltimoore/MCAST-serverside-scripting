@@ -4,29 +4,18 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Board;
+use App\Models\Card;
 
 class BoardController extends Controller
 {
     /**
-     * VIEW MANAGEMENT
+     * READ METHODS
      */
 
     public function index()
     {
         $boards = Board::latest('updated_at')->get();
         return view('boards.index', compact('boards'));
-    }
-
-    /*
-     * Method receives a POST request from a form, to create a new Board instance
-     * On success, redirects user to the newly-created board
-    **/
-    public function store_board(Request $request) {
-        $request->validate([
-            'title' => 'required'
-        ]);
-        $newBoard = Board::create($request->all());
-        return redirect()->route('boards.kanban', $newBoard->id);
     }
 
     public function kanban(int $boardId)
@@ -39,6 +28,45 @@ class BoardController extends Controller
     {
         $board = Board::findOrFail($boardId);
         return view('boards.edit', compact('board'));
+    }
+
+    /**
+     * CREATE METHODS
+     */
+
+
+    /*
+     * Method receives a POST request from a form, to create a new Board instance
+     * On success, redirects user to the newly-created board
+    **/
+    public function store_board(Request $request) {
+        $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+        ]);
+        $validated = $request->only(['title']);
+
+        $newBoard = Board::create($validated);
+        return redirect()->route('boards.kanban', $newBoard->id);
+    }
+
+    public function store_task(int $boardId, Request $request) {
+        $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'description' => [],
+            'column' => ['required', 'integer', 'gte:0'],
+            // order is automatically set, so we do not check it here
+        ]);
+        $validated = $request->only(['title', 'description', 'column']);
+
+        // gotta check if column exists AND belongs to the board its made to
+        $parentCol = Board::findOrFail($boardId)
+            ->columns()->findOrFail($validated['column']);
+
+        Card::create([
+            'title' => $validated['title'],
+            'description' => $validated['description'] ?? null,
+            'column_id' => $parentCol->id,
+        ]);
     }
 
     /**
