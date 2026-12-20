@@ -36,7 +36,7 @@
         <form action="{{ route('boards.create') }}" method="post">
             @csrf
             <div class="content">
-                <div class="errors">This is an error message box</div>
+                <div class="errors" hidden>This is an error message box</div>
 
                 <label style="font-weight:bold">Title:</label>
                 <input type="text" id="new-board-title" name="title" required>
