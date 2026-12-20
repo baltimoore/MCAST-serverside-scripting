@@ -22,16 +22,19 @@
 
             @foreach ($col->cards as $card)
                 <x-task-card :task=$card
-                    data-modal-open="#task-modal"
+                    data-modal-open="#task-info-modal"
                 />
             @endforeach
-            <button type="button" class="btn btn-sqr">+</button>
+            <button type="button" class="btn btn-sqr"
+                    data-modal-open="#task-create-modal"
+                    data-new-task-col="{{ $col->id }}">+
+            </button>
         </section>
     @endforeach
 
     </section>
 
-    <x-modal id="task-modal" title="Testing modal">
+    <x-modal id="task-info-modal" title="Testing modal">
         <div class="content">
             <label style="font-weight:bold">Description:</label>
             <p></p>
@@ -39,5 +42,32 @@
         <footer>
             <button type="button" class="btn btn-warn">Edit task details</button>
         </footer>
+    </x-modal>
+
+    <x-modal id="task-create-modal" title="Register a new task">
+        <form action="{{ route('boards.store_task', $board->id) }}" method="post">
+            @csrf
+            <div class="content">
+                <div class="errors" hidden>This is an error message box</div>
+
+                <label style="font-weight:bold">Title:</label>
+                <input type="text" id="new-task-title" name="title" required>
+
+                <label style="font-weight:bold">Description:</label>
+                <textarea id="new-task-desc" name="description"></textarea>
+
+                <label style="font-weight:bold">Column:</label>
+                <select id="new-task-column" name="column">
+                    <option selected disabled value="">Select a column this card belongs to</option>
+                    @foreach ($board->columns as $col)
+                        <option value="{{ $col->id }}">{{ $col->title }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <footer>
+                <button type="button" class="btn btn-warn" data-modal-close>Cancel</button>
+                <button type="submit" class="btn btn-yes">Create</button>
+            </footer>
+        </form>
     </x-modal>
 </x-app>

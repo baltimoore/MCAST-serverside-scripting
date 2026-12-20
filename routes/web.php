@@ -27,6 +27,9 @@ Route::post('/boards/new',      [BoardController::class, 'store_board']
 Route::get('/boards/{id}',      [BoardController::class, 'kanban']
 )->name('boards.kanban');
 
+Route::post('/boards/{id}',
+)->name('boards.store_task');
+
 Route::get('/boards/{id}/edit', [BoardController::class, 'edit']
 )->name('boards.edit');
 
