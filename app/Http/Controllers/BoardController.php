@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Board;
 
 class BoardController extends Controller
 {
@@ -12,7 +13,8 @@ class BoardController extends Controller
 
     function index()
     {
-        return view('boards.index');
+        $boards = Board::latest('updated_at')->get();
+        return view('boards.index', compact('boards'));
     }
 
     function create() { }
