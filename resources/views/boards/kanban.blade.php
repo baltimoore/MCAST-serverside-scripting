@@ -25,6 +25,7 @@
                     data-modal-open="#task-modal"
                 />
             @endforeach
+            <button type="button" class="btn btn-sqr">+</button>
         </section>
     @endforeach
 

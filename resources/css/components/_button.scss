@@ -56,4 +56,12 @@ a.btn { text-decoration: none }
     --btn-bord: #{$color-orange};
     --btn-txt: #{$color-brand-dark};
   }
+
+  &.btn-sqr {
+    height:2.5rem;width:2.5rem;
+
+    &:hover:not(:disabled) {
+      transform: scale(1.2) rotate(-5deg);
+    }
+  }
 }
