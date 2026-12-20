@@ -3,8 +3,6 @@ document.querySelectorAll('[data-modal-open]').forEach((trigger) => {
         const modal = document.querySelector(trigger.dataset.modalOpen);
         const errorBox = modal.querySelector('.errors');
         errorBox.hidden = true;
-
-        document.openModal(modal, trigger);
     });
 });
 

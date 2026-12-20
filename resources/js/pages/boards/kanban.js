@@ -6,7 +6,5 @@ document.querySelectorAll('[data-modal-open]').forEach((trigger) => {
             trigger.dataset.taskTitle;
         modal.querySelector('.content p').textContent =
             trigger.dataset.taskDesc ?? '[description is not set]';
-
-        document.openModal(modal, trigger);
     });
 });
