@@ -1,0 +1,59 @@
+@use '../variables' as *;
+
+a.btn { text-decoration: none }
+
+.btn {
+  --btn-txt: #{$color-brand-dark};
+  --btn-bgk: #fff;
+  --btn-bord: #{$color-brand-dark};
+
+  color: var(--btn-txt);
+  background: var(--btn-bgk);
+  border: 1px solid var(--btn-bord);
+
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.875rem;
+  border-radius: $border-radius;
+  font-size: $font-size-base;
+  line-height: 1.25;
+  height: $form-element-height;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--btn-bgk), #fff 15%);
+    transform: scale(1.05) rotate(-1deg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-brand-b;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.btn-yes {
+    --btn-bgk: #16a34a;
+    --btn-bord: #16a34a;
+    --btn-txt: #fff
+  }
+
+  &.btn-no {
+    --btn-bgk: #dc2626;
+    --btn-bord: #dc2626;
+    --btn-txt: #fff
+  }
+
+  &.btn-warn {
+    --btn-bgk: #f59e0b;
+    --btn-bord: #f59e0b;
+    --btn-txt: $color-brand-dark;
+  }
+}
