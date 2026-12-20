@@ -34,6 +34,7 @@
 
     <x-modal id="board-create-modal" title="Register a new board">
         <form action="{{ route('boards.create') }}" method="post">
+            @csrf
             <div class="content">
                 <label style="font-weight:bold">Title:</label>
                 <input type="text" id="new-board-title" name="title" required>

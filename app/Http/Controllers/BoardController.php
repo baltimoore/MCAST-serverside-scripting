@@ -17,7 +17,17 @@ class BoardController extends Controller
         return view('boards.index', compact('boards'));
     }
 
-    public function create() { }
+    /*
+     * Method receives a POST request from a form, to create a new Board instance
+     * On success, redirects user to the newly-created board
+    **/
+    public function create(Request $request) {
+        $request->validate([
+            'title' => 'required'
+        ]);
+        $newBoard = Board::create($request->all());
+        return redirect()->route('boards.kanban', $newBoard->id);
+    }
 
     public function kanban(int $boardId)
     {
