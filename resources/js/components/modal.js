@@ -7,6 +7,8 @@ function openModal(modal, trigger) {
     modal.focus();
 }
 
+document.openModal = openModal;
+
 function closeModal(modal) {
     const backdrop = modal.closest('.modal-backdrop');
     if (!backdrop || backdrop.hidden) return;
