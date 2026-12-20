@@ -11,21 +11,21 @@ class BoardController extends Controller
      * VIEW MANAGEMENT
      */
 
-    function index()
+    public function index()
     {
         $boards = Board::latest('updated_at')->get();
         return view('boards.index', compact('boards'));
     }
 
-    function create() { }
+    public function create() { }
 
-    function kanban(int $boardId)
+    public function kanban(int $boardId)
     {
         $board = Board::findOrFail($boardId);
         return view('boards.kanban', compact('board'));
     }
 
-    function edit(int $boardId)
+    public function edit(int $boardId)
     {
         $board = Board::findOrFail($boardId);
         return view('boards.edit', compact('board'));
@@ -34,14 +34,14 @@ class BoardController extends Controller
     /**
      * FORM VALIDATION
      */
-    function update() { }
+    public function update() { }
 
-    function update_board_and_col() { }
-    function update_task() { }
+    private function update_board_and_col() { }
+    private function update_task() { }
 
-    function delete() { }
+    public function delete() { }
 
-    function delete_board() { }
-    function delete_col() { }
-    function delete_task() { }
+    private function delete_board() { }
+    private function delete_col() { }
+    private function delete_task() { }
 }
