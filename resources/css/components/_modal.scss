@@ -48,7 +48,12 @@
   footer {
     display:flex;justify-content:end;align-items:center;
     margin:0;margin-top:1rem;padding:0;padding-top: .5em;
+    gap:$p-1;
     border-top: 1px solid $color-brand-dark;
     color:unset
+  }
+
+  .content {
+    display:flex;flex-direction:column;
   }
 }
