@@ -21,8 +21,8 @@ Route::get('/', function () {
 Route::get('/boards',           [BoardController::class, 'index']
 )->name('boards.index');
 
-Route::post('/boards/new',      [BoardController::class, 'create']
-)->name('boards.create');
+Route::post('/boards/new',      [BoardController::class, 'store_board']
+)->name('boards.store_board');
 
 Route::get('/boards/{id}',      [BoardController::class, 'kanban']
 )->name('boards.kanban');

@@ -30,7 +30,7 @@ one.
 |---|-------------|-----------|-----------|
 |[/boards]()|**`GET`**|`index()`|Lists all registered kanban boards as clickable cards|
 | | | | |
-|[/boards/new]()|**`POST`**|`create()`|receives form for new board, validates & creates it|
+|[/boards/new]()|**`POST`**|`store_board()`|receives form for new board, validates & creates it|
 | | | | |
 |[/boards/{id}]()|**`GET`**|`kanban()`|Displays 1 kanban board's cols and tasks|
 | | | | |

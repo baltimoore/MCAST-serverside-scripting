@@ -21,7 +21,7 @@ class BoardController extends Controller
      * Method receives a POST request from a form, to create a new Board instance
      * On success, redirects user to the newly-created board
     **/
-    public function create(Request $request) {
+    public function store_board(Request $request) {
         $request->validate([
             'title' => 'required'
         ]);
