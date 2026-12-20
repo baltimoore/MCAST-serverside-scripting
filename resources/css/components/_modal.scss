@@ -1,0 +1,54 @@
+@use '../variables' as *;
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 420;
+  background: rgb(0 0 0 / 50%);
+
+  display: grid;place-items:center;
+  padding: 1rem;
+
+  &[hidden] { display:none }
+}
+
+.modal.container {
+  position: relative;
+  flex-direction: column;
+
+  width: min(100%, 36rem);
+  max-height: min(90vh, 48rem);
+  overflow: scroll;
+  background: $color-card;
+  padding: $p-1 $p-2;
+  border-radius: $border-radius;
+
+  header {
+    display:flex;justify-content:space-between;align-items:center;
+    margin:0;margin-bottom:1rem;padding:0;padding-bottom: .5em;
+    border-bottom: 1px solid $color-brand-dark;
+
+    h2 {
+      font-size: 1.25rem;
+      margin: 0;
+    }
+
+    .modal-close {
+      width:2.25rem;height:2.25rem;
+      border:0;border-radius: $border-radius;
+      background: transparent;
+      font-size: 2rem;
+
+      &:hover {
+        background: $color-background
+      }
+    }
+  }
+
+  footer {
+    display:flex;justify-content:end;align-items:center;
+    margin:0;margin-top:1rem;padding:0;padding-top: .5em;
+    border-top: 1px solid $color-brand-dark;
+    color:unset
+  }
+}
