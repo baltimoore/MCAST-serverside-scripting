@@ -19,9 +19,10 @@ class BoardController extends Controller
 
     function create() { }
 
-    function kanban()
+    function kanban(int $boardId)
     {
-        return view('boards.kanban');
+        $board = Board::findOrFail($boardId);
+        return view('boards.kanban', compact('board'));
     }
 
     function edit()

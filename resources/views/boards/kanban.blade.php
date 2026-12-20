@@ -10,15 +10,15 @@
         <a class="btn btn-warn" href="{{ route('boards.edit', 0) }}">Edit board</a>
     </section>
 
-    <h1 class="board-title">Kanban board</h1>
+    <h1 class="board-title">{{ $board->title }}</h1>
     <section id="board" class="container">
 
-    @foreach (['To do', 'Development', 'Testing', 'Done'] as $col)
+    @foreach ($board->columns as $col)
         <section class="col">
-            <h2 class="col-title">{{ $col }}</h2>
+            <h2 class="col-title">{{ $col->title }}</h2>
 
-            @foreach (['task 1', 'task 2', 'task3'] as $card)
-                <x-simple-card :title="$card">
+            @foreach ($col->cards as $card)
+                <x-simple-card :title="$card->title">
                     <x-slot:details></x-slot:details>
                 </x-simple-card>
             @endforeach
