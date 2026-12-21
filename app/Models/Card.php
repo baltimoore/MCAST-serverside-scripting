@@ -13,6 +13,7 @@ class Card extends Model
         'title',
         'description',
         'order',
+        'column_id'
     ];
 
     public function column()

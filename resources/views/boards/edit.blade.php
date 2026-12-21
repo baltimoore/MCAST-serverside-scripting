@@ -3,6 +3,9 @@
         @vite('resources/css/pages/boards/kanban.scss')
         @vite('resources/css/pages/boards/edit.scss')
     @endpush
+    @push('scripts')
+        @vite('resources/js/pages/boards/edit.js')
+    @endpush
 
     <section id="board-control" class="container">
         <a class="back" href="{{ route('boards.kanban', $board->id) }}">
@@ -17,10 +20,26 @@
     <input type="text" class="board-title" value="{{ $board->title }}">
     <section id="board" class="container">
 
+    <section class="col col-0">
+        <div class="col-ctrl">
+            <button type="button" class="btn btn-sqr">
+                <i class="ph ph-caret-left"></i>
+            </button>
+            <button type="button" class="btn btn-sqr"
+                data-modal-open="#col-create-modal"
+                data-col-order="0">
+                <i class="ph ph-plus"></i>
+            </button>
+            <button type="button" class="btn btn-sqr">
+                <i class="ph ph-caret-right"></i>
+            </button>
+        </div>
+    </section>
+
     @foreach ($board->columns as $col)
         <section class="col">
             <input class="col-title" type="text" value="{{ $col->title }}">
-            <button type="button" class="btn btn-no delete">
+            <button type="button" class="btn btn-sqr btn-no delete">
                 <i class="ph ph-trash"></i>
             </button>
 
@@ -31,12 +50,37 @@
             @endforeach
 
             <div class="col-ctrl">
-                <button type="button" class="btn"><i class="ph ph-caret-left"></i></button>
-                <button type="button" class="btn"><i class="ph ph-plus"></i></button>
-                <button type="button" class="btn"><i class="ph ph-caret-right"></i></button>
+                <button type="button" class="btn btn-sqr">
+                    <i class="ph ph-caret-left"></i>
+                </button>
+                <button type="button" class="btn btn-sqr"
+                    data-modal-open="#col-create-modal"
+                    data-col-order="{{ $loop->iteration }}">
+                    <i class="ph ph-plus"></i>
+                </button>
+                <button type="button" class="btn btn-sqr">
+                    <i class="ph ph-caret-right"></i>
+                </button>
             </div>
         </section>
     @endforeach
+
+    <x-modal id="col-create-modal" title="Register a new column">
+        <form action="{{ route('boards.store_column', $board->id) }}" method="post">
+            @csrf
+            <div class="content">
+                <div class="errors" hidden>This is an error message box</div>
+                <input type="hidden" hidden name="order">
+
+                <label style="font-weight:bold">Title:</label>
+                <input type="text" id="new-board-title" name="title" required>
+            </div>
+            <footer>
+                <button type="button" class="btn btn-warn" data-modal-close>Cancel</button>
+                <button type="submit" class="btn btn-yes">Create</button>
+            </footer>
+        </form>
+    </x-modal>
 
     </section>
 </x-app>

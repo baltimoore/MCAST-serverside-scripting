@@ -2,13 +2,17 @@
     @push('styles')
         @vite('resources/css/pages/boards/index.scss')
     @endpush
+    @push('scripts')
+        @vite('resources/js/pages/boards/index.js')
+    @endpush
 
     <section id="board-control" class="container">
         <a class="back" href="{{ route('index') }}">
             <span aria-hidden="true">←</span> Return home
         </a>
 
-        <button type="submit" class="btn btn-yes">+ Add board</button>
+        <button type="submit" class="btn btn-yes"
+                data-modal-open="#board-create-modal">+ Add board</button>
         <input type="text" name="search" id="searchbar">
     </section>
 
@@ -27,4 +31,20 @@
         </a>
     @endforeach
     </section>
+
+    <x-modal id="board-create-modal" title="Register a new board">
+        <form action="{{ route('boards.store_board') }}" method="post">
+            @csrf
+            <div class="content">
+                <div class="errors" hidden>This is an error message box</div>
+
+                <label style="font-weight:bold">Title:</label>
+                <input type="text" id="new-board-title" name="title" required>
+            </div>
+            <footer>
+                <button type="button" class="btn btn-warn" data-modal-close>Cancel</button>
+                <button type="submit" class="btn btn-yes">Create</button>
+            </footer>
+        </form>
+    </x-modal>
 </x-app>

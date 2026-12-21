@@ -51,3 +51,9 @@ textarea {
   resize: vertical;
   min-height: calc(2.5 * $form-element-height);
 }
+
+form .errors {
+  padding: $p-1;margin-bottom: $p-1;
+  border:1px solid $color-red;border-radius: $border-radius;
+  background-color: #{$color-red-light};
+}

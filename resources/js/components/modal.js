@@ -7,8 +7,6 @@ function openModal(modal, trigger) {
     modal.focus();
 }
 
-document.openModal = openModal;
-
 function closeModal(modal) {
     const backdrop = modal.closest('.modal-backdrop');
     if (!backdrop || backdrop.hidden) return;
@@ -26,10 +24,15 @@ document.addEventListener('keydown', (event) => {
     closeModal(openBackdrop?.querySelector('section.modal'));
 });
 
-document.addEventListener('click', (event) => {
-    const closeButton = event.target.closest('[data-modal-close]');
-    if (!closeButton) return;
-
-    closeModal(closeButton);
+document.querySelectorAll('[data-modal-open]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+        const modal = document.querySelector(trigger.dataset.modalOpen);
+        openModal(modal, trigger);
+    });
 });
 
+document.querySelectorAll('[data-modal-close]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+        closeModal(trigger);
+    });
+});

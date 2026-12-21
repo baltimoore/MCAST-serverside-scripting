@@ -8,7 +8,7 @@
 }
 
 .board-title {
-  display: block;
+  flex:0;
   border-bottom: 1px solid $color-brand-dark;
   margin: 0;
 }
@@ -17,6 +17,9 @@
   flex-grow: 1;
   flex-wrap: nowrap;
   overflow-x: auto;
+
+  padding: 1.5rem;
+  margin: -1.5rem;
 
   .col-title {
     flex: 0 1;
@@ -36,6 +39,11 @@
     border: $border-style;
     border-right-width: 1px;
 
-    &:last-child { border: 0 }
+    &:last-child { border-width: 0 }
+  }
+
+  .message {
+    display:block;margin:auto;
+    font-size: 1.2rem;
   }
 }

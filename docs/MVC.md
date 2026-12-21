@@ -30,11 +30,16 @@ one.
 |---|-------------|-----------|-----------|
 |[/boards]()|**`GET`**|`index()`|Lists all registered kanban boards as clickable cards|
 | | | | |
-|[/boards/new]()|**`POST`**|`create()`|receives form for new board, validates & creates it|
+|[/boards/new]()|**`POST`**|`store_board()`|receives form for new board, validates & creates it|
 | | | | |
 |[/boards/{id}]()|**`GET`**|`kanban()`|Displays 1 kanban board's cols and tasks|
 | | | | |
+|[/boards/{id}]()|**`POST`**|`store_task()`|registers new task card to board and column|
+| | | | |
 |[/boards/{id}/edit]()|**`GET`**|`edit()`|Displays edit form for board details (board and col CRUD)|
+| | | | |
+|[/boards/{id}/edit]()|**`POST`**|`store_column()`|registers new column to board, with its order included|
+| | | | |
 |[/boards/{id}]()|**`PUT`**|`update()`|receives different form types based on details edited, and delegates based on what was modified|
 |--|--|`update_board_and_col()`|updates board and col details|
 |--|--|`update_task()`|updates task card details|

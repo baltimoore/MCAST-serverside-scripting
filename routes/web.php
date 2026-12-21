@@ -21,11 +21,17 @@ Route::get('/', function () {
 Route::get('/boards',           [BoardController::class, 'index']
 )->name('boards.index');
 
-Route::post('/boards/new',      [BoardController::class, 'create']
-)->name('boards.create');
+Route::post('/boards/new',      [BoardController::class, 'store_board']
+)->name('boards.store_board');
 
 Route::get('/boards/{id}',      [BoardController::class, 'kanban']
 )->name('boards.kanban');
+
+Route::post('/boards/{id}',      [BoardController::class, 'store_task']
+)->name('boards.store_task');
+
+Route::post('/boards/{id}/edit', [BoardController::class, 'store_column']
+)->name('boards.store_column');
 
 Route::get('/boards/{id}/edit', [BoardController::class, 'edit']
 )->name('boards.edit');

@@ -40,20 +40,30 @@ a.btn { text-decoration: none }
   }
 
   &.btn-yes {
-    --btn-bgk: #16a34a;
-    --btn-bord: #16a34a;
+    --btn-bgk: #{$color-green};
+    --btn-bord: #{$color-green};
     --btn-txt: #fff
   }
 
   &.btn-no {
-    --btn-bgk: #dc2626;
-    --btn-bord: #dc2626;
+    --btn-bgk: #{$color-red};
+    --btn-bord: #{$color-red};
     --btn-txt: #fff
   }
 
   &.btn-warn {
-    --btn-bgk: #f59e0b;
-    --btn-bord: #f59e0b;
-    --btn-txt: $color-brand-dark;
+    --btn-bgk: #{$color-orange};
+    --btn-bord: #{$color-orange};
+    --btn-txt: #{$color-brand-dark};
+  }
+
+  &.btn-sqr {
+    height:2.5rem;width:2.5rem;
+    align-items: center;
+    justify-content: center;
+
+    &:hover:not(:disabled) {
+      transform: scale(1.2) rotate(-5deg);
+    }
   }
 }
