@@ -31,6 +31,11 @@
             </button>
         </section>
     @endforeach
+    @if (sizeof($board->columns) == 0)
+        <p class="message">No columns exist. Create some though
+            <a href="{{ route('boards.edit', $board->id) }}">edit</a>
+        </p>
+    @endif
 
     </section>
 
