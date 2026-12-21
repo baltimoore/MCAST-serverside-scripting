@@ -17,10 +17,18 @@
     <input type="text" class="board-title" value="{{ $board->title }}">
     <section id="board" class="container">
 
+    <section class="col col-0">
+        <div class="col-ctrl">
+            <button type="button" class="btn btn-sqr"><i class="ph ph-caret-left"></i></button>
+            <button type="button" class="btn btn-sqr"><i class="ph ph-plus"></i></button>
+            <button type="button" class="btn btn-sqr"><i class="ph ph-caret-right"></i></button>
+        </div>
+    </section>
+
     @foreach ($board->columns as $col)
         <section class="col">
             <input class="col-title" type="text" value="{{ $col->title }}">
-            <button type="button" class="btn btn-no delete">
+            <button type="button" class="btn btn-sqr btn-no delete">
                 <i class="ph ph-trash"></i>
             </button>
 
@@ -31,9 +39,9 @@
             @endforeach
 
             <div class="col-ctrl">
-                <button type="button" class="btn"><i class="ph ph-caret-left"></i></button>
-                <button type="button" class="btn"><i class="ph ph-plus"></i></button>
-                <button type="button" class="btn"><i class="ph ph-caret-right"></i></button>
+                <button type="button" class="btn btn-sqr"><i class="ph ph-caret-left"></i></button>
+                <button type="button" class="btn btn-sqr"><i class="ph ph-plus"></i></button>
+                <button type="button" class="btn btn-sqr"><i class="ph ph-caret-right"></i></button>
             </div>
         </section>
     @endforeach

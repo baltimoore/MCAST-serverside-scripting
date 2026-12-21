@@ -59,6 +59,8 @@ a.btn { text-decoration: none }
 
   &.btn-sqr {
     height:2.5rem;width:2.5rem;
+    align-items: center;
+    justify-content: center;
 
     &:hover:not(:disabled) {
       transform: scale(1.2) rotate(-5deg);

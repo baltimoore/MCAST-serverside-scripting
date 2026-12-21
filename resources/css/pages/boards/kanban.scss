@@ -18,6 +18,9 @@
   flex-wrap: nowrap;
   overflow-x: auto;
 
+  padding: 1.5rem;
+  margin: -1.5rem;
+
   .col-title {
     flex: 0 1;
     text-align: center;
@@ -36,7 +39,7 @@
     border: $border-style;
     border-right-width: 1px;
 
-    &:last-child { border: 0 }
+    &:last-child { border-width: 0 }
   }
 
   .message {
