@@ -26,7 +26,7 @@
     <section class="container col-collection">
         <section class="col col-0">
             <div class="col-ctrl">
-                <button type="button" class="btn btn-sqr">
+                <button type="button" class="btn btn-sqr" data-col-switch>
                     <i class="ph ph-caret-left"></i>
                 </button>
                 <button type="button" class="btn btn-sqr"
@@ -34,7 +34,7 @@
                         data-col-order="0">
                     <i class="ph ph-plus"></i>
                 </button>
-                <button type="button" class="btn btn-sqr">
+                <button type="button" class="btn btn-sqr" data-col-switch>
                     <i class="ph ph-caret-right"></i>
                 </button>
             </div>
@@ -62,7 +62,7 @@
             @endforeach
 
             <div class="col-ctrl">
-                <button type="button" class="btn btn-sqr">
+                <button type="button" class="btn btn-sqr" data-col-switch>
                     <i class="ph ph-caret-left"></i>
                 </button>
                 <button type="button" class="btn btn-sqr"
@@ -70,7 +70,7 @@
                         data-col-order="{{ $loop->iteration }}">
                     <i class="ph ph-plus"></i>
                 </button>
-                <button type="button" class="btn btn-sqr">
+                <button type="button" class="btn btn-sqr" data-col-switch>
                     <i class="ph ph-caret-right"></i>
                 </button>
             </div>
