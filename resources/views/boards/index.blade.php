@@ -6,7 +6,7 @@
         @vite('resources/js/pages/boards/index.js')
     @endpush
 
-    <section id="board-control" class="container">
+    <section class="container board-control">
         <a class="back" href="{{ route('index') }}">
             <span aria-hidden="true">←</span> Return home
         </a>

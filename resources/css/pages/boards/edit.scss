@@ -1,6 +1,6 @@
 @use '../../variables' as *;
 
-#board-control .btns .btn { margin-left: $p-1 }
+.board-control .btns .btn { margin-left: $p-1 }
 
 input {
   &.board-title {

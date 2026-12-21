@@ -6,7 +6,7 @@
         @vite('resources/js/pages/boards/kanban.js')
     @endpush
 
-    <section id="board-control" class="container">
+    <section class="container board-control">
         <a class="back" href="{{ route('boards.index') }}">
             <span aria-hidden="true">←</span> Back to board list
         </a>

@@ -7,7 +7,7 @@
         @vite('resources/js/pages/boards/edit.js')
     @endpush
 
-    <section id="board-control" class="container">
+    <section class="container board-control">
         <a class="back" href="{{ route('boards.kanban', $board->id) }}">
             <span aria-hidden="true">←</span> Discard changes and return
         </a>
