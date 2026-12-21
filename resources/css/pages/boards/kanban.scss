@@ -13,13 +13,13 @@
   margin: 0;
 }
 
-#board {
+.col-collection {
   flex-grow: 1;
   flex-wrap: nowrap;
   overflow-x: auto;
 
-  padding: 1.5rem;
-  margin: -1.5rem;
+  padding: 1.5rem 0 0 1.5rem;
+  margin-top: -1.5rem;
 
   .col-title {
     flex: 0 1;

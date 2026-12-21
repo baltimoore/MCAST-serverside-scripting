@@ -15,6 +15,12 @@ input {
 }
 
 #board {
+  flex-direction: column;
+  gap: $p-2;
+  flex: 1 0 100%;
+}
+
+.col-collection {
   .col {
     position: relative;
 

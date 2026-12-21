@@ -96,7 +96,29 @@ class BoardController extends Controller
      * UPDATE METHODS
      */
 
-    public function update_board_and_col() { }
+    public function update_board_and_col(int $boardId, Request $request) {
+
+        dd($request);
+        /**
+         * $request = [ (the important parts, anyways)
+         *      "board_title",
+         *      "col" => [
+         *          $col_id => [
+         *              "title",
+         *              "order",
+         *              "cards" => [
+         *                  $card_id => [ "order" ]
+         *                  ..
+         *              ]
+         *          ]
+         *          ..
+         *      ]
+         * ]
+         */
+
+        $board = Board::findOrFail($boardId);
+        return view('boards.kanban', compact('board'));
+    }
     public function update_task() { }
 
     public function delete() { }

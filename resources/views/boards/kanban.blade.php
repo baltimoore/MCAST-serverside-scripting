@@ -14,7 +14,7 @@
     </section>
 
     <h1 class="board-title">{{ $board->title }}</h1>
-    <section id="board" class="container">
+    <section class="container col-collection">
 
     @foreach ($board->columns as $col)
         <section class="col">
