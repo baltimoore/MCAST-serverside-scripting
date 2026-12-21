@@ -20,24 +20,22 @@ Route::get('/', function () {
 
 Route::get('/boards',           [BoardController::class, 'index']
 )->name('boards.index');
-
 Route::post('/boards/new',      [BoardController::class, 'store_board']
 )->name('boards.store_board');
 
 Route::get('/boards/{id}',      [BoardController::class, 'kanban']
 )->name('boards.kanban');
-
 Route::post('/boards/{id}',      [BoardController::class, 'store_task']
 )->name('boards.store_task');
-
-Route::post('/boards/{id}/edit', [BoardController::class, 'store_column']
-)->name('boards.store_column');
+Route::put('/boards/{id}',      [BoardController::class, 'update_task']
+)->name('boards.update_task');
 
 Route::get('/boards/{id}/edit', [BoardController::class, 'edit']
 )->name('boards.edit');
-
-Route::put('/boards/{id}',      [BoardController::class, 'update']
-)->name('boards.update');
+Route::post('/boards/{id}/edit', [BoardController::class, 'store_column']
+)->name('boards.store_column');
+Route::put('/boards/{id}/edit',      [BoardController::class, 'update_board_and_col']
+)->name('boards.update_board_and_col');
 
 Route::delete('/boards/{id}',   [BoardController::class, 'delete']
 )->name('boards.delete');

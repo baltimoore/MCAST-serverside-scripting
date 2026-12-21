@@ -29,20 +29,15 @@ one.
 |URI|HTTP protocol|Method name|Description|
 |---|-------------|-----------|-----------|
 |[/boards]()|**`GET`**|`index()`|Lists all registered kanban boards as clickable cards|
-| | | | |
 |[/boards/new]()|**`POST`**|`store_board()`|receives form for new board, validates & creates it|
 | | | | |
 |[/boards/{id}]()|**`GET`**|`kanban()`|Displays 1 kanban board's cols and tasks|
-| | | | |
 |[/boards/{id}]()|**`POST`**|`store_task()`|registers new task card to board and column|
+|[/boards/{id}]()|**`PUT`**|`update_task()`|updates task card details|
 | | | | |
-|[/boards/{id}/edit]()|**`GET`**|`edit()`|Displays edit form for board details (board and col CRUD)|
-| | | | |
+|[/boards/{id}/edit]()|**`GET`**|`edit()`|Displays edit form for board details (board and col C~~R~~UD)|
 |[/boards/{id}/edit]()|**`POST`**|`store_column()`|registers new column to board, with its order included|
-| | | | |
-|[/boards/{id}]()|**`PUT`**|`update()`|receives different form types based on details edited, and delegates based on what was modified|
-|--|--|`update_board_and_col()`|updates board and col details|
-|--|--|`update_task()`|updates task card details|
+|[/boards/{id}/edit]()|**`PUT`**|`update_board_and_col()`|updates board and col details|
 | | | | |
 |[/boards/{id}]()|**`DELETE`**|`delete()`|receives various delete requests, and delegates based on request|
 |--|--|`delete_board()`|deletes board|

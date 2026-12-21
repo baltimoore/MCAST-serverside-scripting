@@ -32,15 +32,12 @@ class BoardController extends Controller
         return view('boards.edit', compact('board'));
     }
 
+
+
     /**
      * CREATE METHODS
      */
 
-
-    /*
-     * Method receives a POST request from a form, to create a new Board instance
-     * On success, redirects user to the newly-created board
-    **/
     public function store_board(Request $request) {
         $request->validate([
             'title' => ['required', 'string', 'max:255'],
@@ -93,13 +90,14 @@ class BoardController extends Controller
         ]);
     }
 
-    /**
-     * FORM VALIDATION
-     */
-    public function update() { }
 
-    private function update_board_and_col() { }
-    private function update_task() { }
+
+    /**
+     * UPDATE METHODS
+     */
+
+    public function update_board_and_col() { }
+    public function update_task() { }
 
     public function delete() { }
 
