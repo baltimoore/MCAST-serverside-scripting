@@ -28,15 +28,22 @@ class Column extends Model
     // Default actions to do when creating
     protected static function booted() : void
     {
-        static::creating(function (self $card): void {
-            // Find the max position for the specific column this card belongs to
-            $maxOrder = static::where('board_id', $card->board_id)
-                ->max('order');
-
-            // maxPosition can be null, if column had no items
-            // we're starting indexing from 0, since unsigned
-            $card->order = ($maxOrder === null) ?
-                0 : $maxOrder + 1;
+        static::creating(function (self $col): void {
+            if ($col->order == null) {
+                self::boot_order($col);
+            }
         });
+    }
+
+    protected static function boot_order(self $col): void
+    {
+        // Find the max position for the specific board this col belongs to
+        $maxOrder = static::where('board_id', $col->board_id)
+            ->max('order');
+
+        // maxPosition can be null, if board had no items
+        // we're starting indexing from 0, since unsigned
+        $col->order = ($maxOrder === null) ?
+            0 : $maxOrder + 1;
     }
 }
