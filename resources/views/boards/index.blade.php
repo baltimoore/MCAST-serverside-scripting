@@ -13,11 +13,13 @@
 
         <button type="submit" class="btn btn-yes"
                 data-modal-open="#board-create-modal">+ Add board</button>
-        <input type="text" name="search" id="searchbar">
     </section>
 
 
     <section id="board-collection" class="container">
+        <input type="text" name="search" id="searchbar"
+        placeholder="What boards would you like to filter...">
+
     @foreach ($boards as $board)
         <a href="{{ route('boards.kanban', $board->id) }}">
             <x-simple-card :title="$board->title">
