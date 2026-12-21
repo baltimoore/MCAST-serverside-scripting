@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Board;
+use App\Models\Column;
 use App\Models\Card;
 
 class BoardController extends Controller
@@ -46,6 +47,16 @@ class BoardController extends Controller
         $validated = $request->only(['title']);
 
         $newBoard = Board::create($validated);
+        return redirect()->route('boards.kanban', $newBoard->id);
+    }
+
+    public function store_column(Request $request) {
+        $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+        ]);
+        $validated = $request->only(['title']);
+
+        $newBoard = Column::create($validated);
         return redirect()->route('boards.kanban', $newBoard->id);
     }
 

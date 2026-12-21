@@ -19,9 +19,16 @@
 
     <section class="col col-0">
         <div class="col-ctrl">
-            <button type="button" class="btn btn-sqr"><i class="ph ph-caret-left"></i></button>
-            <button type="button" class="btn btn-sqr"><i class="ph ph-plus"></i></button>
-            <button type="button" class="btn btn-sqr"><i class="ph ph-caret-right"></i></button>
+            <button type="button" class="btn btn-sqr">
+                <i class="ph ph-caret-left"></i>
+            </button>
+            <button type="button" class="btn btn-sqr"
+                data-modal-open="#col-create-modal">
+                <i class="ph ph-plus"></i>
+            </button>
+            <button type="button" class="btn btn-sqr">
+                <i class="ph ph-caret-right"></i>
+            </button>
         </div>
     </section>
 
@@ -39,12 +46,35 @@
             @endforeach
 
             <div class="col-ctrl">
-                <button type="button" class="btn btn-sqr"><i class="ph ph-caret-left"></i></button>
-                <button type="button" class="btn btn-sqr"><i class="ph ph-plus"></i></button>
-                <button type="button" class="btn btn-sqr"><i class="ph ph-caret-right"></i></button>
+                <button type="button" class="btn btn-sqr">
+                    <i class="ph ph-caret-left"></i>
+                </button>
+                <button type="button" class="btn btn-sqr"
+                    data-modal-open="#col-create-modal">
+                    <i class="ph ph-plus"></i>
+                </button>
+                <button type="button" class="btn btn-sqr">
+                    <i class="ph ph-caret-right"></i>
+                </button>
             </div>
         </section>
     @endforeach
+
+    <x-modal id="col-create-modal" title="Register a new column">
+        <form action="{{ route('boards.store_column', $board->id) }}" method="post">
+            @csrf
+            <div class="content">
+                <div class="errors" hidden>This is an error message box</div>
+
+                <label style="font-weight:bold">Title:</label>
+                <input type="text" id="new-board-title" name="title" required>
+            </div>
+            <footer>
+                <button type="button" class="btn btn-warn" data-modal-close>Cancel</button>
+                <button type="submit" class="btn btn-yes">Create</button>
+            </footer>
+        </form>
+    </x-modal>
 
     </section>
 </x-app>

@@ -30,6 +30,9 @@ Route::get('/boards/{id}',      [BoardController::class, 'kanban']
 Route::post('/boards/{id}',      [BoardController::class, 'store_task']
 )->name('boards.store_task');
 
+Route::post('/boards/{id}/edit', [BoardController::class, 'store_column']
+)->name('boards.store_column');
+
 Route::get('/boards/{id}/edit', [BoardController::class, 'edit']
 )->name('boards.edit');
 
