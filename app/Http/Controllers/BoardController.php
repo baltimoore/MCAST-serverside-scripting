@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use App\Models\Board;
 use App\Models\Column;
 use App\Models\Card;
@@ -50,14 +51,26 @@ class BoardController extends Controller
         return redirect()->route('boards.kanban', $newBoard->id);
     }
 
-    public function store_column(Request $request) {
+    public function store_column(int $boardId, Request $request) {
         $request->validate([
             'title' => ['required', 'string', 'max:255'],
+            'order' => ['required', 'integer', 'gte:0'],
         ]);
-        $validated = $request->only(['title']);
+        $validated = $request->only(['title', 'order']);
 
-        $newBoard = Column::create($validated);
-        return redirect()->route('boards.kanban', $newBoard->id);
+        DB::transaction(function () use ($boardId, $validated) {
+            // we have to reorder the cols now,
+            // since we can place the new one between (current) 2nd and 3rd
+            Column::where('board_id', $boardId)
+                ->where('order', '>=', $validated['order'])
+                ->increment('order');
+
+            Column::create([
+                'title' => $validated['title'],
+                'order' => $validated['order'],
+                'board_id' => $boardId,
+            ]);
+        });
     }
 
     public function store_task(int $boardId, Request $request) {

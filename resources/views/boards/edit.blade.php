@@ -3,6 +3,9 @@
         @vite('resources/css/pages/boards/kanban.scss')
         @vite('resources/css/pages/boards/edit.scss')
     @endpush
+    @push('scripts')
+        @vite('resources/js/pages/boards/edit.js')
+    @endpush
 
     <section id="board-control" class="container">
         <a class="back" href="{{ route('boards.kanban', $board->id) }}">
@@ -23,7 +26,8 @@
                 <i class="ph ph-caret-left"></i>
             </button>
             <button type="button" class="btn btn-sqr"
-                data-modal-open="#col-create-modal">
+                data-modal-open="#col-create-modal"
+                data-col-order="0">
                 <i class="ph ph-plus"></i>
             </button>
             <button type="button" class="btn btn-sqr">
@@ -50,7 +54,8 @@
                     <i class="ph ph-caret-left"></i>
                 </button>
                 <button type="button" class="btn btn-sqr"
-                    data-modal-open="#col-create-modal">
+                    data-modal-open="#col-create-modal"
+                    data-col-order="{{ $loop->iteration }}">
                     <i class="ph ph-plus"></i>
                 </button>
                 <button type="button" class="btn btn-sqr">
@@ -65,6 +70,7 @@
             @csrf
             <div class="content">
                 <div class="errors" hidden>This is an error message box</div>
+                <input type="hidden" hidden name="order">
 
                 <label style="font-weight:bold">Title:</label>
                 <input type="text" id="new-board-title" name="title" required>

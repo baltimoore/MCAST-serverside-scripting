@@ -12,6 +12,7 @@ class Column extends Model
     protected $fillable = [
         'title',
         'order',
+        'board_id',
     ];
 
     public function board()
