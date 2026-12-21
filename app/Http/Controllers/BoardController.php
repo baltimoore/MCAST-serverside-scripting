@@ -98,7 +98,7 @@ class BoardController extends Controller
 
     public function update_board_and_col(int $boardId, Request $request) {
 
-        dd($request);
+        // dd($request);
         /**
          * $request = [ (the important parts, anyways)
          *      "board_title",
@@ -116,8 +116,47 @@ class BoardController extends Controller
          * ]
          */
 
+        $validated = $request->validate([
+            'board_title' => ['required', 'string', 'max:255'],
+
+            'col' => ['sometimes', 'array'],
+            'col.*' => ['required', 'array:title,order,cards'],
+            'col.*.title' => ['required', 'string', 'max:255'],
+            'col.*.order' => ['required', 'integer', 'min:0'],
+
+            'col.*.cards' => ['sometimes', 'array'],
+            'col.*.cards.*' => ['required', 'array:order'],
+            'col.*.cards.*.order' => ['required', 'integer', 'min:0'],
+        ]);
+
         $board = Board::findOrFail($boardId);
-        return view('boards.kanban', compact('board'));
+
+        // this is SO not performant but I WANT SLEEP
+        DB::transaction(function () use ($board, $validated) {
+            $board->title = $validated['board_title'];
+            $board->save();
+
+            if (! array_key_exists('col', $validated)) return;
+            foreach ($validated['col'] as $colId => $colData) {
+                // gotta check if column exists
+                $col = $board->columns()->findOrFail($colId);
+                $col->title = $colData['title'];
+                $col->order = $colData['order'];
+                // i will PRAY TO GOD orders do not overlap
+                $col->save();
+
+                if (! array_key_exists('cards', $colData)) continue;
+                foreach ($colData['cards'] as $cardId => $cardData) {
+                    $card = $col->cards()->findOrFail($cardId);
+                    // we ONLY set card order here. nothing else.
+                    $card->order = $cardData['order'];
+                    $card->save();
+                }
+            }
+        });
+
+        // send them to the new board they modified
+        return redirect()->route('boards.kanban', $board->id);
     }
     public function update_task() { }
 
