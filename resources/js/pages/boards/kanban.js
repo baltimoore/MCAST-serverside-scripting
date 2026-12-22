@@ -180,6 +180,8 @@ document.querySelectorAll('.col[data-col-id]').forEach((column) => {
                     console.error('Reorder failed:', response.status, details);
                     throw new Error('Could not save task position');
                 }
+
+                evt.item.dataset.taskColId = colId;
             } catch (error) {
                 console.error(error);
                 // window.location.reload(); // restore the server's saved order
