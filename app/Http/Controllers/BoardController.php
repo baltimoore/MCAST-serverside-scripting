@@ -164,7 +164,7 @@ class BoardController extends Controller
             'id' => ['required', 'integer', 'gte:0'],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['sometimes', 'string'],
-            'column' => ['required', 'integer', 'gte:0'],
+            'column_id' => ['required', 'integer', 'gte:0'],
         ]);
 
         DB::transaction(function () use ($boardId, $validated) {
@@ -176,7 +176,7 @@ class BoardController extends Controller
                 })->firstOrFail();
 
             $oldCol = $parentBoard->columns()->findOrFail($card->column_id);
-            $newCol = $parentBoard->columns()->findOrFail($validated['column']);
+            $newCol = $parentBoard->columns()->findOrFail($validated['column_id']);
             // update values now
             $card->column_id = $newCol->id;
             $card->title = $validated['title'];

@@ -27,7 +27,7 @@ document.querySelectorAll('[data-modal-open="#task-edit-modal"]').forEach((trigg
             trigger.dataset.taskTitle
         modal.querySelector('textarea[name="description"]').value =
             trigger.dataset.taskDesc;
-        modal.querySelector('select[name="column"]').value =
+        modal.querySelector('select[name="column_id"]').value =
             trigger.dataset.taskColId;
     });
 });

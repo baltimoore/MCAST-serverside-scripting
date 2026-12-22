@@ -95,7 +95,7 @@
                 <textarea id="new-task-desc" name="description"></textarea>
 
                 <label style="font-weight:bold">Column:</label>
-                <select name="column">
+                <select name="column_id">
                     <option selected disabled value="">Select a column this card belongs to</option>
                     @foreach ($board->columns as $col)
                         <option value="{{ $col->id }}">{{ $col->title }}</option>
