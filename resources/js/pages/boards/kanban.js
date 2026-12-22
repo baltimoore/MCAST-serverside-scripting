@@ -139,3 +139,51 @@ document.querySelector('#task-edit-modal form').addEventListener('submit', async
         errorBox.textContent = 'A network error occurred. Please try again.';
     }
 });
+
+// manage drag-and-drop reordering of cols
+document.querySelectorAll('.col[data-col-id]').forEach((column) => {
+    const boardId = document.querySelector('.container.col-collection').dataset.boardId;
+
+    new Sortable(column, {
+        group: 'board-tasks',
+        draggable: '.card[data-task-id]', // we can move these elements
+        filter: '[data-modal-open="#task-create-modal"]', // we CAN'T move these elements
+        animation: 150,
+
+        onEnd: async (evt) => {
+            const taskId = evt.item.dataset.taskId;
+            const colId = evt.to.dataset.colId;
+            const order = evt.newDraggableIndex;
+
+            if (!taskId || !colId || order == null) return;
+
+            try {
+                const response = await fetch('/boards/' + boardId + '/tasks/reorder', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRF-TOKEN': document
+                            .querySelector('meta[name="csrf-token"]')
+                            .content,
+                    },
+                    body: JSON.stringify({
+                        id: taskId,
+                        order,
+                        column_id: colId,
+                    }),
+                });
+
+                if (!response.ok) {
+                    const details = await response.json();
+                    console.error('Reorder failed:', response.status, details);
+                    throw new Error('Could not save task position');
+                }
+            } catch (error) {
+                console.error(error);
+                // window.location.reload(); // restore the server's saved order
+            }
+        },
+    });
+});

@@ -14,10 +14,10 @@
     </section>
 
     <h1 class="board-title">{{ $board->title }}</h1>
-    <section class="container col-collection">
+    <section class="container col-collection" data-board-id="{{ $board->id }}">
 
     @foreach ($board->columns as $col)
-        <section class="col">
+        <section class="col" data-col-id="{{ $col->id }}">
             <h2 class="col-title">{{ $col->title }}</h2>
 
             @foreach ($col->cards as $card)

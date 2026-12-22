@@ -205,6 +205,63 @@ class BoardController extends Controller
         return redirect()->route('boards.kanban', $boardId);
     }
 
+    public function update_task_order(int $boardId, Request $request) {
+        $validated = $request->validate([
+            'id' => ['required', 'integer', 'gte:0'],
+            'order' => ['required', 'integer', 'gte:0'],
+            'column_id' => ['required', 'integer', 'gte:0'],
+        ]);
+
+        DB::transaction(function () use ($boardId, $validated) {
+            //double-check if card/task belongs to board
+            $card = Card::whereKey($validated['id'])
+                ->whereHas('column', function ($query) use ($boardId) {
+                    $query->where('board_id', $boardId);
+                })->firstOrFail();
+
+            // check if we actually NEED to do anything
+            if ($card->order == $validated['order']
+             && $card->column_id == $validated['column_id'])
+                return;
+
+            $parentBoard = Board::findOrFail($boardId);
+            $oldCol = $parentBoard->columns()
+                                  ->findOrFail($card->column_id);
+            $newCol = $parentBoard->columns()
+                                  ->findOrFail($validated['column_id']);
+
+            // check if we changed column
+            if ($oldCol->is($newCol)) {
+                $oldColCards = $oldCol->cards()->whereKeyNot($card->id)
+                    ->orderBy('order')->orderBy('id')
+                    ->get()->all();
+
+                // clamp the order to the col's card count & insert
+                $insertAt = min($validated['order'], count($oldColCards));
+                array_splice($oldColCards, $insertAt, 0, [$card]);
+
+                self::reindexCards($oldColCards);
+            }
+            // guess we did
+            else {
+                $oldColCards = $oldCol->cards()->whereKeyNot($card->id)
+                    ->orderBy('order')->orderBy('id')
+                    ->get()->all();
+                $newColCards = $newCol->cards()->whereKeyNot($card->id)
+                    ->orderBy('order')->orderBy('id')
+                    ->get()->all();
+
+                // clamp the order to the col's card count & insert
+                $insertAt = min($validated['order'], count($newColCards));
+                array_splice($newColCards, $insertAt, 0, [$card]);
+                $card->column_id = $newCol->id;
+
+                self::reindexCards($newColCards);
+                self::reindexCards($oldColCards);
+            }
+        });
+    }
+
     private static function reindexCards(array $cards): void {
         foreach ($cards as $index => $card) {
             $card->order = $index;

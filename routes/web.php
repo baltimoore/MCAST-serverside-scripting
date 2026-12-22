@@ -29,6 +29,8 @@ Route::post('/boards/{id}',      [BoardController::class, 'store_task']
 )->name('boards.store_task');
 Route::put('/boards/{id}',      [BoardController::class, 'update_task']
 )->name('boards.update_task');
+Route::put('/boards/{id}/tasks/reorder',[BoardController::class, 'update_task_order']
+)->name('boards.update_task_order');
 
 Route::get('/boards/{id}/edit', [BoardController::class, 'edit']
 )->name('boards.edit');
