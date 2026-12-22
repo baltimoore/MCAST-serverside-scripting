@@ -32,15 +32,12 @@ class BoardController extends Controller
         return view('boards.edit', compact('board'));
     }
 
+
+
     /**
      * CREATE METHODS
      */
 
-
-    /*
-     * Method receives a POST request from a form, to create a new Board instance
-     * On success, redirects user to the newly-created board
-    **/
     public function store_board(Request $request) {
         $request->validate([
             'title' => ['required', 'string', 'max:255'],
@@ -93,13 +90,185 @@ class BoardController extends Controller
         ]);
     }
 
-    /**
-     * FORM VALIDATION
-     */
-    public function update() { }
 
-    private function update_board_and_col() { }
-    private function update_task() { }
+
+    /**
+     * UPDATE METHODS
+     */
+
+    public function update_board_and_col(int $boardId, Request $request) {
+
+        // dd($request);
+        /**
+         * $request = [ (the important parts, anyways)
+         *      "board_title",
+         *      "col" => [
+         *          $col_id => [
+         *              "title",
+         *              "order",
+         *              "cards" => [
+         *                  $card_id => [ "order" ]
+         *                  ..
+         *              ]
+         *          ]
+         *          ..
+         *      ]
+         * ]
+         */
+
+        $validated = $request->validate([
+            'board_title' => ['required', 'string', 'max:255'],
+
+            'col' => ['sometimes', 'array'],
+            'col.*' => ['required', 'array:title,order,cards'],
+            'col.*.title' => ['required', 'string', 'max:255'],
+            'col.*.order' => ['required', 'integer', 'min:0'],
+
+            'col.*.cards' => ['sometimes', 'array'],
+            'col.*.cards.*' => ['required', 'array:order'],
+            'col.*.cards.*.order' => ['required', 'integer', 'min:0'],
+        ]);
+
+        $board = Board::findOrFail($boardId);
+
+        // this is SO not performant but I WANT SLEEP
+        DB::transaction(function () use ($board, $validated) {
+            $board->title = $validated['board_title'];
+            $board->save();
+
+            if (! array_key_exists('col', $validated)) return;
+            foreach ($validated['col'] as $colId => $colData) {
+                // gotta check if column exists
+                $col = $board->columns()->findOrFail($colId);
+                $col->title = $colData['title'];
+                $col->order = $colData['order'];
+                // i will PRAY TO GOD orders do not overlap
+                $col->save();
+
+                if (! array_key_exists('cards', $colData)) continue;
+                foreach ($colData['cards'] as $cardId => $cardData) {
+                    $card = $col->cards()->findOrFail($cardId);
+                    // we ONLY set card order here. nothing else.
+                    $card->order = $cardData['order'];
+                    $card->save();
+                }
+            }
+        });
+
+        // send them to the new board they modified
+        return redirect()->route('boards.kanban', $board->id);
+    }
+
+    public function update_task(int $boardId, Request $request) {
+        $validated = $request->validate([
+            'id' => ['required', 'integer', 'gte:0'],
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['sometimes', 'nullable', 'string'],
+            'column_id' => ['required', 'integer', 'gte:0'],
+        ]);
+
+        DB::transaction(function () use ($boardId, $validated) {
+            //double-check if card/task belongs to board
+            $card = Card::whereKey($validated['id'])
+                ->whereHas('column', function ($query) use ($boardId) {
+                    $query->where('board_id', $boardId);
+                })->firstOrFail();
+
+            $parentBoard = Board::findOrFail($boardId);
+            $oldCol = $parentBoard->columns()
+                                  ->findOrFail($card->column_id);
+            $newCol = $parentBoard->columns()
+                                  ->findOrFail($validated['column_id']);
+
+            // update values
+            $card->title = $validated['title'];
+            $card->description = $validated['description'] ?? '';
+
+            if ($oldCol->id == $newCol->id) {
+                $card->save();
+                return;
+            }
+            // assuming col was changed, we need to update the orders as well
+
+            // Close the gap in the old column.
+            $oldColCards = $oldCol->cards()->whereKeyNot($card->id)
+                ->orderBy('order')->orderBy('id')
+                ->get()->all();
+            self::reindexCards($oldColCards);
+            // place edited card as last in the new col
+            // (i'm assuming new col is correctly indexed)
+            $card->column_id = $newCol->id;
+            $card->order = $newCol->cards()->count();
+
+            $card->save();
+        });
+        return redirect()->route('boards.kanban', $boardId);
+    }
+
+    public function update_task_order(int $boardId, Request $request) {
+        $validated = $request->validate([
+            'id' => ['required', 'integer', 'gte:0'],
+            'order' => ['required', 'integer', 'gte:0'],
+            'column_id' => ['required', 'integer', 'gte:0'],
+        ]);
+
+        DB::transaction(function () use ($boardId, $validated) {
+            //double-check if card/task belongs to board
+            $card = Card::whereKey($validated['id'])
+                ->whereHas('column', function ($query) use ($boardId) {
+                    $query->where('board_id', $boardId);
+                })->firstOrFail();
+
+            // check if we actually NEED to do anything
+            if ($card->order == $validated['order']
+             && $card->column_id == $validated['column_id'])
+                return;
+
+            $parentBoard = Board::findOrFail($boardId);
+            $oldCol = $parentBoard->columns()
+                                  ->findOrFail($card->column_id);
+            $newCol = $parentBoard->columns()
+                                  ->findOrFail($validated['column_id']);
+
+            // check if we changed column
+            if ($oldCol->is($newCol)) {
+                $oldColCards = $oldCol->cards()->whereKeyNot($card->id)
+                    ->orderBy('order')->orderBy('id')
+                    ->get()->all();
+
+                // clamp the order to the col's card count & insert
+                $insertAt = min($validated['order'], count($oldColCards));
+                array_splice($oldColCards, $insertAt, 0, [$card]);
+
+                self::reindexCards($oldColCards);
+            }
+            // guess we did
+            else {
+                $oldColCards = $oldCol->cards()->whereKeyNot($card->id)
+                    ->orderBy('order')->orderBy('id')
+                    ->get()->all();
+                $newColCards = $newCol->cards()->whereKeyNot($card->id)
+                    ->orderBy('order')->orderBy('id')
+                    ->get()->all();
+
+                // clamp the order to the col's card count & insert
+                $insertAt = min($validated['order'], count($newColCards));
+                array_splice($newColCards, $insertAt, 0, [$card]);
+                $card->column_id = $newCol->id;
+
+                self::reindexCards($newColCards);
+                self::reindexCards($oldColCards);
+            }
+        });
+    }
+
+    private static function reindexCards(array $cards): void {
+        foreach ($cards as $index => $card) {
+            $card->order = $index;
+            $card->save();
+        }
+    }
+
 
     public function delete() { }
 

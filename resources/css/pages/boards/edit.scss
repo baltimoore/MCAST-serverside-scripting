@@ -1,6 +1,6 @@
 @use '../../variables' as *;
 
-#board-control .btns .btn { margin-left: $p-1 }
+.board-control .btns .btn { margin-left: $p-1 }
 
 input {
   &.board-title {
@@ -15,6 +15,12 @@ input {
 }
 
 #board {
+  flex-direction: column;
+  gap: $p-2;
+  flex: 1 0 100%;
+}
+
+.col-collection {
   .col {
     position: relative;
 
@@ -27,6 +33,10 @@ input {
     }
 
     &.col-0 { flex:0;padding:0 }
+
+    &:first-of-type,&:last-of-type {
+      .col-ctrl [data-col-switch] {display:none}
+    }
   }
 }
 

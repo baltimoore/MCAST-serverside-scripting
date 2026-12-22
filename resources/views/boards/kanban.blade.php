@@ -1,12 +1,12 @@
 <x-app>
-    @push('styles')
+    @pushOnce('styles')
         @vite('resources/css/pages/boards/kanban.scss')
-    @endpush
-    @push('scripts')
+    @endPushOnce
+    @pushOnce('scripts')
         @vite('resources/js/pages/boards/kanban.js')
-    @endpush
+    @endPushOnce
 
-    <section id="board-control" class="container">
+    <section class="container board-control">
         <a class="back" href="{{ route('boards.index') }}">
             <span aria-hidden="true">←</span> Back to board list
         </a>
@@ -14,10 +14,10 @@
     </section>
 
     <h1 class="board-title">{{ $board->title }}</h1>
-    <section id="board" class="container">
+    <section class="container col-collection" data-board-id="{{ $board->id }}">
 
     @foreach ($board->columns as $col)
-        <section class="col">
+        <section class="col" data-col-id="{{ $col->id }}">
             <h2 class="col-title">{{ $col->title }}</h2>
 
             @foreach ($col->cards as $card)
@@ -45,7 +45,10 @@
             <p></p>
         </div>
         <footer>
-            <button type="button" class="btn btn-warn">Edit task details</button>
+            <button type="button" class="btn btn-warn"
+                    data-modal-open="#task-edit-modal">
+                    Edit task details
+            </button>
         </footer>
     </x-modal>
 
@@ -72,6 +75,36 @@
             <footer>
                 <button type="button" class="btn btn-warn" data-modal-close>Cancel</button>
                 <button type="submit" class="btn btn-yes">Create</button>
+            </footer>
+        </form>
+    </x-modal>
+
+
+    <x-modal id="task-edit-modal" title="Edit task details">
+        <form action="{{ route('boards.update_task', $board->id) }}" method="post">
+            @csrf
+            @method('PUT')
+            <div class="content">
+                <input type="hidden" hidden name="id">
+                <div class="errors" hidden>This is an error message box</div>
+
+                <label style="font-weight:bold">Title:</label>
+                <input type="text" name="title" required>
+
+                <label style="font-weight:bold">Description:</label>
+                <textarea id="new-task-desc" name="description"></textarea>
+
+                <label style="font-weight:bold">Column:</label>
+                <select name="column_id">
+                    <option selected disabled value="">Select a column this card belongs to</option>
+                    @foreach ($board->columns as $col)
+                        <option value="{{ $col->id }}">{{ $col->title }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <footer>
+                <button type="button" class="btn btn-warn" data-modal-close>Cancel</button>
+                <button type="submit" class="btn btn-yes">Update details</button>
             </footer>
         </form>
     </x-modal>

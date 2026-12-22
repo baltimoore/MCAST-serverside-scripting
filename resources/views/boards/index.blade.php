@@ -1,23 +1,25 @@
 <x-app>
-    @push('styles')
+    @pushOnce('styles')
         @vite('resources/css/pages/boards/index.scss')
-    @endpush
-    @push('scripts')
+    @endPushOnce
+    @pushOnce('scripts')
         @vite('resources/js/pages/boards/index.js')
-    @endpush
+    @endPushOnce
 
-    <section id="board-control" class="container">
+    <section class="container board-control">
         <a class="back" href="{{ route('index') }}">
             <span aria-hidden="true">←</span> Return home
         </a>
 
         <button type="submit" class="btn btn-yes"
                 data-modal-open="#board-create-modal">+ Add board</button>
-        <input type="text" name="search" id="searchbar">
     </section>
 
 
     <section id="board-collection" class="container">
+        <input type="text" name="search" id="searchbar"
+        placeholder="What boards would you like to filter...">
+
     @foreach ($boards as $board)
         <a href="{{ route('boards.kanban', $board->id) }}">
             <x-simple-card :title="$board->title">

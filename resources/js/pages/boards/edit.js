@@ -49,3 +49,31 @@ document.querySelector('#col-create-modal form').addEventListener('submit', asyn
         errorBox.textContent = 'A network error occurred. Please try again.';
     }
 });
+
+document.querySelectorAll('.col-ctrl .btn[data-col-switch]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+        const colThis = trigger.closest('.col:not(.col-0)');
+        if (colThis == null) {
+            // no switch can happen; ignore
+            return;
+        }
+
+        // not the best way to grab it, but eh
+        const colNext = colThis.nextElementSibling;
+        if (colNext == null) {
+            // no switch can happen; ignore
+            return;
+        }
+
+        // swap cols visually
+        const container = colThis.parentNode;
+        container.insertBefore(colNext,colThis);
+
+        // update the col order data
+        const orderThis = colThis.querySelector('[name^="col["][name$="[order]"]');
+        const orderNext = colNext.querySelector('[name^="col["][name$="[order]"]');
+        let orderTemp = orderThis.value;
+        orderThis.value = orderNext.value;
+        orderNext.value = orderTemp;
+    });
+});
