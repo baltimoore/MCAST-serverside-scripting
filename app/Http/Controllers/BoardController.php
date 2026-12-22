@@ -278,7 +278,7 @@ class BoardController extends Controller
     public function destroy(int $boardId, Request $request) {
         $managedObj = ['board', 'column', 'card'];
         $validated = $request->validate([
-            'objName' => ['required', 'string', Rule::in[$managedObj]],
+            'objName' => ['required', 'string', Rule::in($managedObj)],
             'objId' => ['required', 'integer', 'gte:0'],
         ]);
 
@@ -291,7 +291,12 @@ class BoardController extends Controller
                 self::destroy_task($boardId, $validated['objId']),
         };
 
-        return response()->noContent();
+        // deletion was successful, manage the redirect
+        if ($validated['objName'] === 'board') {
+            return redirect()->route('boards.index');
+        }
+
+        return redirect()->route('boards.edit', $boardId);
     }
 
     private static function destroy_board(int $boardId, int $objId) {
