@@ -158,7 +158,10 @@ class BoardController extends Controller
         // send them to the new board they modified
         return redirect()->route('boards.kanban', $board->id);
     }
-    public function update_task() { }
+
+    public function update_task(int $boardId, Request $request) {
+        dd($request);
+    }
 
     public function delete() { }
 

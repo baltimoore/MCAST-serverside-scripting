@@ -15,6 +15,7 @@ throw_unless(
     data-task-id="{{ $task->id }}"
     data-task-title="{{ $task->title }}"
     data-task-desc="{{ $task->description ?? '' }}"
+    data-task-col-id="{{ $task->column_id }}"
 >
     <p class="title">{{ $task->title }}</p>
 </button>

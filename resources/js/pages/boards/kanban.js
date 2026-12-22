@@ -2,10 +2,33 @@ document.querySelectorAll('[data-modal-open="#task-info-modal"]').forEach((trigg
     trigger.addEventListener('click', () => {
         const modal = document.querySelector(trigger.dataset.modalOpen);
 
+        //populate the card
         modal.querySelector('.modal-title').textContent =
             trigger.dataset.taskTitle;
         modal.querySelector('.content p').textContent =
             trigger.dataset.taskDesc ?? '[description is not set]';
+
+        // copy dataset to the edit modal popup
+        const editBtn = modal.querySelector('[data-modal-open="#task-edit-modal"]');
+        editBtn.dataset.taskId = trigger.dataset.taskId;
+        editBtn.dataset.taskTitle = trigger.dataset.taskTitle;
+        editBtn.dataset.taskDesc = trigger.dataset.taskDesc;
+        editBtn.dataset.taskColId = trigger.dataset.taskColId;
+    });
+});
+
+document.querySelectorAll('[data-modal-open="#task-edit-modal"]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+        const modal = document.querySelector(trigger.dataset.modalOpen);
+
+        modal.querySelector('input[name="id"]').value =
+            trigger.dataset.taskId;
+        modal.querySelector('input[name="title"]').value =
+            trigger.dataset.taskTitle
+        modal.querySelector('textarea[name="description"]').value =
+            trigger.dataset.taskDesc;
+        modal.querySelector('select[name="column"]').value =
+            trigger.dataset.taskColId;
     });
 });
 
