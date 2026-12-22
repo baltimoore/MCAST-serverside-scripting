@@ -34,6 +34,7 @@ one.
 |[/boards/{id}]()|**`GET`**|`kanban()`|Displays 1 kanban board's cols and tasks|
 |[/boards/{id}]()|**`POST`**|`store_task()`|registers new task card to board and column|
 |[/boards/{id}]()|**`PUT`**|`update_task()`|updates task card details|
+|[/boards/{id}/tasks/reorder]()|**`PUT`**|`update_task_order()`|allows to move cards within and between cols|
 | | | | |
 |[/boards/{id}/edit]()|**`GET`**|`edit()`|Displays edit form for board details (board and col C~~R~~UD)|
 |[/boards/{id}/edit]()|**`POST`**|`store_column()`|registers new column to board, with its order included|
