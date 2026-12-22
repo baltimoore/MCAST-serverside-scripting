@@ -163,44 +163,55 @@ class BoardController extends Controller
         $validated = $request->validate([
             'id' => ['required', 'integer', 'gte:0'],
             'title' => ['required', 'string', 'max:255'],
-            'description' => ['sometimes', 'string'],
+            'description' => ['sometimes', 'nullable', 'string'],
             'column_id' => ['required', 'integer', 'gte:0'],
         ]);
 
         DB::transaction(function () use ($boardId, $validated) {
-            $parentBoard = Board::findOrFail($boardId);
             //double-check if card/task belongs to board
             $card = Card::whereKey($validated['id'])
                 ->whereHas('column', function ($query) use ($boardId) {
                     $query->where('board_id', $boardId);
                 })->firstOrFail();
 
-            $oldCol = $parentBoard->columns()->findOrFail($card->column_id);
-            $newCol = $parentBoard->columns()->findOrFail($validated['column_id']);
-            // update values now
-            $card->column_id = $newCol->id;
-            $card->title = $validated['title'];
-            $card->description = $validated['description'];
+            $parentBoard = Board::findOrFail($boardId);
+            $oldCol = $parentBoard->columns()
+                                  ->findOrFail($card->column_id);
+            $newCol = $parentBoard->columns()
+                                  ->findOrFail($validated['column_id']);
 
-            if ($oldCol->id == $newCol->id)
+            // update values
+            $card->title = $validated['title'];
+            $card->description = $validated['description'] ?? '';
+
+            if ($oldCol->id == $newCol->id) {
+                $card->save();
                 return;
+            }
             // assuming col was changed, we need to update the orders as well
-            // aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 
             // Close the gap in the old column.
-            $oldCol->cards()->whereKeyNot($card->id)
-                ->orderBy('order')->orderBy('id')->get()
-                ->values()->each(function ($otherCard, $index) {
-                    $otherCard->order = $index;
-                    $otherCard->save();
-                });
+            $oldColCards = $oldCol->cards()->whereKeyNot($card->id)
+                ->orderBy('order')->orderBy('id')
+                ->get()->all();
+            self::reindexCards($oldColCards);
             // place edited card as last in the new col
+            // (i'm assuming new col is correctly indexed)
+            $card->column_id = $newCol->id;
             $card->order = $newCol->cards()->count();
 
             $card->save();
         });
         return redirect()->route('boards.kanban', $boardId);
     }
+
+    private static function reindexCards(array $cards): void {
+        foreach ($cards as $index => $card) {
+            $card->order = $index;
+            $card->save();
+        }
+    }
+
 
     public function delete() { }
 
