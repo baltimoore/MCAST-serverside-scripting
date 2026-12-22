@@ -1,3 +1,4 @@
+// Display task info within the modal
 document.querySelectorAll('[data-modal-open="#task-info-modal"]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
         const modal = document.querySelector(trigger.dataset.modalOpen);
@@ -17,6 +18,7 @@ document.querySelectorAll('[data-modal-open="#task-info-modal"]').forEach((trigg
     });
 });
 
+// prefill task edit form
 document.querySelectorAll('[data-modal-open="#task-edit-modal"]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
         const modal = document.querySelector(trigger.dataset.modalOpen);
@@ -32,6 +34,7 @@ document.querySelectorAll('[data-modal-open="#task-edit-modal"]').forEach((trigg
     });
 });
 
+// prefill task create form with col
 document.querySelectorAll('[data-modal-open="#task-create-modal"]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
         const modal = document.querySelector(trigger.dataset.modalOpen);
@@ -41,6 +44,7 @@ document.querySelectorAll('[data-modal-open="#task-create-modal"]').forEach((tri
     });
 });
 
+// manage (semi)live creation of tasks
 document.querySelector('#task-create-modal form').addEventListener('submit', async function (event) {
     event.preventDefault();
 
@@ -71,6 +75,54 @@ document.querySelector('#task-create-modal form').addEventListener('submit', asy
         if (response.status === 404) {
             // board and/or column id was not found
             errorBox.textContent = 'Please select a valid column.';
+            return;
+        }
+
+        if (response.status === 422) {
+            // there was an error in inputs
+            const data = await response.json();
+            errorBox.textContent = Object.values(data.errors).flat().join(' ');
+            return;
+        }
+
+        errorBox.textContent = 'Could not create the board. Please try again.';
+    } catch {
+        errorBox.hidden = false;
+        errorBox.textContent = 'A network error occurred. Please try again.';
+    }
+});
+
+// manage (semi)live editing of tasks
+document.querySelector('#task-edit-modal form').addEventListener('submit', async function (event) {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const errorBox = form.querySelector('.errors');
+    errorBox.hidden = true;
+    errorBox.textContent = '';
+
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: {
+                'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        });
+
+        if (response.ok) {
+            // allow the redirect issued by Laravel
+            window.location.assign(response.url);
+            return;
+        }
+
+        // we had an error???
+        errorBox.hidden = false;
+
+        if (response.status === 404) {
+            // board and/or column and/or og task was not found
+            errorBox.textContent = 'Please refresh the page and try again.';
             return;
         }
 
