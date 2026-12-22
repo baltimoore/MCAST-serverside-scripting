@@ -1,10 +1,10 @@
 <x-app>
-    @push('styles')
+    @pushOnce('styles')
         @vite('resources/css/pages/boards/kanban.scss')
-    @endpush
-    @push('scripts')
+    @endPushOnce
+    @pushOnce('scripts')
         @vite('resources/js/pages/boards/kanban.js')
-    @endpush
+    @endPushOnce
 
     <section class="container board-control">
         <a class="back" href="{{ route('boards.index') }}">

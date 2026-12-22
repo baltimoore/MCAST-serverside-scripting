@@ -1,10 +1,10 @@
 <x-app>
-    @push('styles')
+    @pushOnce('styles')
         @vite('resources/css/pages/boards/index.scss')
-    @endpush
-    @push('scripts')
+    @endPushOnce
+    @pushOnce('scripts')
         @vite('resources/js/pages/boards/index.js')
-    @endpush
+    @endPushOnce
 
     <section class="container board-control">
         <a class="back" href="{{ route('index') }}">

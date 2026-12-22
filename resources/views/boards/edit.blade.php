@@ -1,11 +1,11 @@
 <x-app>
-    @push('styles')
+    @pushOnce('styles')
         @vite('resources/css/pages/boards/kanban.scss')
         @vite('resources/css/pages/boards/edit.scss')
-    @endpush
-    @push('scripts')
+    @endPushOnce
+    @pushOnce('scripts')
         @vite('resources/js/pages/boards/edit.js')
-    @endpush
+    @endPushOnce
 <form id="board" class="container"
       action="{{ route('boards.update_board_and_col', $board->id) }}" method="POST"
 >

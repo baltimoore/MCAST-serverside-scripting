@@ -1,9 +1,9 @@
-@push('styles')
+@pushOnce('styles')
     @vite('resources/css/components/_modal.scss')
-@endpush
-@push('scripts')
+@endPushOnce
+@pushOnce('scripts')
     @vite('resources/js/components/modal.js')
-@endpush
+@endPushOnce
 
 @props([
     'id',
