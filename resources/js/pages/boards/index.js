@@ -1,3 +1,4 @@
+// hides error boxes when opening
 document.querySelectorAll('[data-modal-open]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
         const modal = document.querySelector(trigger.dataset.modalOpen);
@@ -6,6 +7,7 @@ document.querySelectorAll('[data-modal-open]').forEach((trigger) => {
     });
 });
 
+// manage (semi)live editing of new board creation
 document.querySelector('#board-create-modal form').addEventListener('submit', async function (event) {
     event.preventDefault();
 

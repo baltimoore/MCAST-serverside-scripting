@@ -15,6 +15,9 @@ document.querySelectorAll('[data-modal-open="#task-info-modal"]').forEach((trigg
         editBtn.dataset.taskTitle = trigger.dataset.taskTitle;
         editBtn.dataset.taskDesc = trigger.dataset.taskDesc;
         editBtn.dataset.taskColId = trigger.dataset.taskColId;
+
+        const delIdField = modal.querySelector('[name="objId"]');
+        delIdField.value = trigger.dataset.taskId;
     });
 });
 
@@ -188,4 +191,25 @@ document.querySelectorAll('.col[data-col-id]').forEach((column) => {
             }
         },
     });
+});
+
+// manage deletion of cards
+document.querySelector('#task-info-modal .btn.delete').addEventListener('click', async function (event) {
+    // even though all of them are regular buttons, doesn't hurt
+    event.preventDefault();
+
+    if (! confirm(`Are you certain you want to delete this card?`))
+        return;
+
+    const form = document.getElementById('task-delete-form');
+    const response = form.requestSubmit();
+
+    if (response.ok || response.status == 204) {
+        // successfully deleted, allow the redirect issued by Laravel
+        window.location.assign(response.url);
+        return;
+    }
+
+    // we had an error???
+    console.log(response.json());
 });

@@ -295,6 +295,9 @@ class BoardController extends Controller
         if ($validated['objName'] === 'board') {
             return redirect()->route('boards.index');
         }
+        if ($validated['objName'] === 'card') {
+            return redirect()->route('boards.kanban', $boardId);
+        }
 
         return redirect()->route('boards.edit', $boardId);
     }
