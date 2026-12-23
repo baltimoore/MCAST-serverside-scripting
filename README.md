@@ -9,7 +9,7 @@ KindBahn is an attempt of a basic kanban board, developed on Laravel 10 and MySQ
 - [ ] CRUD boards/projects
 - [ ] CRUD default and custom columns
 - [ ] CRUD tasks within the boards along columns
-- [ ] Drag-and-drop functionality of tasks between columns
+- [x] Drag-and-drop functionality of tasks between columns
 - [ ] User authentification and permission management between boards
 
 ## Prerequisites
