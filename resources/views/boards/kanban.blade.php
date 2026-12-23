@@ -39,8 +39,9 @@
 
     </section>
 
-    <x-modal id="task-info-modal" title="Testing modal">
+    <x-modal id="task-info-modal" title="Task info">
         <div class="content">
+            <h3>This is the task's title</h3>
             <label style="font-weight:bold">Description:</label>
             <p></p>
         </div>
@@ -67,7 +68,7 @@
         <form action="{{ route('boards.store_task', $board->id) }}" method="post">
             @csrf
             <div class="content">
-                <div class="errors" hidden>This is an error message box</div>
+                <div class="notification no" hidden>This is an error message box</div>
 
                 <label style="font-weight:bold">Title:</label>
                 <input type="text" id="new-task-title" name="title" required>
@@ -96,7 +97,7 @@
             @method('PUT')
             <div class="content">
                 <input type="hidden" hidden name="id">
-                <div class="errors" hidden>This is an error message box</div>
+                <div class="notification no" hidden>This is an error message box</div>
 
                 <label style="font-weight:bold">Title:</label>
                 <input type="text" name="title" required>

@@ -38,6 +38,27 @@ main {
 
 a { color: $color-brand-b }
 
+.notification {
+  border-radius: $border-radius;
+  padding: $p-1;
+
+  border: 1px solid $color-brand-dark;
+  background: $color-background-muted;
+
+  &.yes {
+    border-color: $color-green;
+    background-color: $color-background-green;
+  }
+  &.warn {
+    border-color: $color-orange;
+    background-color: $color-background-orange;
+  }
+  &.no {
+    border-color: $color-red;
+    background-color: $color-background-red;
+  }
+}
+
 /* stolen utility classes from Tailwind and Bootstrap */
 .container {
   display: flex;

@@ -4,7 +4,7 @@ document.querySelectorAll('[data-modal-open="#task-info-modal"]').forEach((trigg
         const modal = document.querySelector(trigger.dataset.modalOpen);
 
         //populate the card
-        modal.querySelector('.modal-title').textContent =
+        modal.querySelector('.content h3').textContent =
             trigger.dataset.taskTitle;
         modal.querySelector('.content p').textContent =
             trigger.dataset.taskDesc ?? '[description is not set]';
@@ -52,7 +52,7 @@ document.querySelector('#task-create-modal form').addEventListener('submit', asy
     event.preventDefault();
 
     const form = event.currentTarget;
-    const errorBox = form.querySelector('.errors');
+    const errorBox = form.querySelector('.notification.no');
     errorBox.hidden = true;
     errorBox.textContent = '';
 
@@ -100,7 +100,7 @@ document.querySelector('#task-edit-modal form').addEventListener('submit', async
     event.preventDefault();
 
     const form = event.currentTarget;
-    const errorBox = form.querySelector('.errors');
+    const errorBox = form.querySelector('.notification.no');
     errorBox.hidden = true;
     errorBox.textContent = '';
 

@@ -2,7 +2,7 @@
 document.querySelectorAll('[data-modal-open="#col-create-modal"]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
         const modal = document.querySelector(trigger.dataset.modalOpen);
-        const errorBox = modal.querySelector('.errors');
+        const errorBox = modal.querySelector('.notification.no');
         errorBox.hidden = true;
 
         modal.querySelector('input[name="order"]').value =
@@ -15,7 +15,7 @@ document.querySelector('#col-create-modal form').addEventListener('submit', asyn
     event.preventDefault();
 
     const form = event.currentTarget;
-    const errorBox = form.querySelector('.errors');
+    const errorBox = form.querySelector('.notification.no');
     errorBox.hidden = true;
     errorBox.textContent = '';
 
