@@ -52,7 +52,7 @@ document.querySelector('#task-create-modal form').addEventListener('submit', asy
     event.preventDefault();
 
     const form = event.currentTarget;
-    const errorBox = form.querySelector('.errors');
+    const errorBox = form.querySelector('.notification.no');
     errorBox.hidden = true;
     errorBox.textContent = '';
 
@@ -100,7 +100,7 @@ document.querySelector('#task-edit-modal form').addEventListener('submit', async
     event.preventDefault();
 
     const form = event.currentTarget;
-    const errorBox = form.querySelector('.errors');
+    const errorBox = form.querySelector('.notification.no');
     errorBox.hidden = true;
     errorBox.textContent = '';
 

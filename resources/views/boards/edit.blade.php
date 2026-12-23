@@ -88,7 +88,7 @@
     <form action="{{ route('boards.store_column', $board->id) }}" method="post">
         @csrf
         <div class="content">
-            <div class="errors" hidden>This is an error message box</div>
+            <div class="notification no" hidden>This is an error message box</div>
             <input type="hidden" hidden name="order">
 
             <label style="font-weight:bold">Title:</label>
