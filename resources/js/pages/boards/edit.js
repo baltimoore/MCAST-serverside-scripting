@@ -1,3 +1,4 @@
+// set the new col's order
 document.querySelectorAll('[data-modal-open="#col-create-modal"]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
         const modal = document.querySelector(trigger.dataset.modalOpen);
@@ -9,6 +10,7 @@ document.querySelectorAll('[data-modal-open="#col-create-modal"]').forEach((trig
     });
 });
 
+// manage (semi)live editing of new col creation
 document.querySelector('#col-create-modal form').addEventListener('submit', async function (event) {
     event.preventDefault();
 
@@ -50,6 +52,7 @@ document.querySelector('#col-create-modal form').addEventListener('submit', asyn
     }
 });
 
+// manage col swapping
 document.querySelectorAll('.col-ctrl .btn[data-col-switch]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
         const colThis = trigger.closest('.col:not(.col-0)');
@@ -75,5 +78,34 @@ document.querySelectorAll('.col-ctrl .btn[data-col-switch]').forEach((trigger) =
         let orderTemp = orderThis.value;
         orderThis.value = orderNext.value;
         orderNext.value = orderTemp;
+    });
+});
+
+// link deletion buttons
+document.querySelectorAll('.btn.delete').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+        // even though all of them are regular buttons, doesn't hurt
+        event.preventDefault();
+
+        const objName = trigger.dataset.deleteName;
+        const objId = trigger.dataset.deleteId;
+
+        if (! confirm(`Are you certain you want to delete this ${objName}?`))
+            return;
+
+        const form = document.getElementById('form-delete');
+        form.querySelector('[name="objName"]').value = objName;
+        form.querySelector('[name="objId"]').value = objId;
+
+        const response = form.requestSubmit();
+
+        if (response.ok || response.status == 204) {
+            // successfully deleted, allow the redirect issued by Laravel
+            window.location.assign(response.url);
+            return;
+        }
+
+        // we had an error???
+        console.log(response.json());
     });
 });

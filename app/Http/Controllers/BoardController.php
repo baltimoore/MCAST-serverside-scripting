@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use App\Models\Board;
 use App\Models\Column;
 use App\Models\Card;
@@ -270,9 +271,53 @@ class BoardController extends Controller
     }
 
 
-    public function delete() { }
 
-    private function delete_board() { }
-    private function delete_col() { }
-    private function delete_task() { }
+    /**
+     * DELETE METHODS
+     */
+    public function destroy(int $boardId, Request $request) {
+        $managedObj = ['board', 'column', 'card'];
+        $validated = $request->validate([
+            'objName' => ['required', 'string', Rule::in($managedObj)],
+            'objId' => ['required', 'integer', 'gte:0'],
+        ]);
+
+        match ($validated['objName']) {
+            'board' =>
+                self::destroy_board($boardId, $validated['objId']),
+            'column' =>
+                self::destroy_col($boardId, $validated['objId']),
+            'card' =>
+                self::destroy_task($boardId, $validated['objId']),
+        };
+
+        // deletion was successful, manage the redirect
+        if ($validated['objName'] === 'board') {
+            return redirect()->route('boards.index');
+        }
+        if ($validated['objName'] === 'card') {
+            return redirect()->route('boards.kanban', $boardId);
+        }
+
+        return redirect()->route('boards.edit', $boardId);
+    }
+
+    private static function destroy_board(int $boardId, int $objId) {
+        if ($boardId != $objId)
+            abort(404);
+        $board = Board::findOrFail($boardId);
+        $board->delete();
+    }
+    private static function destroy_col(int $boardId, int $colId) {
+        $col = Board::findOrFail($boardId)
+         ->columns()->findOrFail($colId);
+        $col->delete();
+    }
+    private static function destroy_task(int $boardId, int $cardId) {
+        $card = Card::whereKey($cardId)
+            ->whereHas('column', function ($query) use ($boardId) {
+                $query->where('board_id', $boardId);
+            })->firstOrFail();
+        $card->delete();
+    }
 }

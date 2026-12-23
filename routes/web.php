@@ -39,5 +39,5 @@ Route::post('/boards/{id}/edit', [BoardController::class, 'store_column']
 Route::put('/boards/{id}/edit',      [BoardController::class, 'update_board_and_col']
 )->name('boards.update_board_and_col');
 
-Route::delete('/boards/{id}',   [BoardController::class, 'delete']
-)->name('boards.delete');
+Route::delete('/boards/{id}',   [BoardController::class, 'destroy']
+)->name('boards.destroy');

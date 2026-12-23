@@ -16,7 +16,10 @@
             <span aria-hidden="true">←</span> Discard changes and return
         </a>
         <div class="btns">
-            <button type="submit" class="btn btn-no">Delete board</button>
+            <button type="button" class="btn btn-no delete"
+                    data-delete-name="board" data-delete-id="{{ $board->id }}">
+                Delete board
+            </button>
             <button type="submit" class="btn btn-yes">Save changes</button>
         </div>
     </section>
@@ -44,7 +47,9 @@
         <section class="col">
             <input class="col-title" type="text"
                    name="col[{{ $col->id }}][title]" value="{{ $col->title }}">
-            <button type="button" class="btn btn-sqr btn-no delete">
+            <button type="button" class="btn btn-sqr btn-no delete"
+                data-delete-name="column" data-delete-id="{{ $col->id }}"
+            >
                 <i class="ph ph-trash"></i>
             </button>
 
@@ -95,5 +100,13 @@
         </footer>
     </form>
 </x-modal>
+
+<form id="form-delete" method="POST" hidden
+      action="{{ route('boards.destroy', $board->id) }}">
+    @csrf
+    @method('DELETE')
+    <input type="hidden" name="objName" hidden>
+    <input type="hidden" name="objId" hidden>
+</form>
 
 </x-app>

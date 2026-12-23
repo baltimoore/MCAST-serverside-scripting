@@ -45,6 +45,17 @@
             <p></p>
         </div>
         <footer>
+            <form id="task-delete-form" method="POST"
+                action="{{ route('boards.destroy', $board->id) }}">
+                @csrf
+                @method('DELETE')
+                <input type="hidden" name="objName" value="card" hidden>
+                <input type="hidden" name="objId" hidden>
+
+                <button type="button" class="btn btn-no delete">
+                        Delete task
+                </button>
+            </form>
             <button type="button" class="btn btn-warn"
                     data-modal-open="#task-edit-modal">
                     Edit task details
@@ -79,7 +90,6 @@
         </form>
     </x-modal>
 
-
     <x-modal id="task-edit-modal" title="Edit task details">
         <form action="{{ route('boards.update_task', $board->id) }}" method="post">
             @csrf
@@ -108,4 +118,5 @@
             </footer>
         </form>
     </x-modal>
+
 </x-app>
