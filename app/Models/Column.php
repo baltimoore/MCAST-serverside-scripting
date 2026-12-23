@@ -22,7 +22,7 @@ class Column extends Model
 
     public function cards()
     {
-        return $this->hasMany(Card::class)->orderBy('order');
+        return $this->hasMany(Card::class)->orderBy('order')->orderBy('id');
     }
 
     // Default actions to do when creating
