@@ -39,8 +39,9 @@
 
     </section>
 
-    <x-modal id="task-info-modal" title="Testing modal">
+    <x-modal id="task-info-modal" title="Task info">
         <div class="content">
+            <h3>This is the task's title</h3>
             <label style="font-weight:bold">Description:</label>
             <p></p>
         </div>

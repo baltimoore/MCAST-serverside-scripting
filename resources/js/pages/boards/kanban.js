@@ -4,7 +4,7 @@ document.querySelectorAll('[data-modal-open="#task-info-modal"]').forEach((trigg
         const modal = document.querySelector(trigger.dataset.modalOpen);
 
         //populate the card
-        modal.querySelector('.modal-title').textContent =
+        modal.querySelector('.content h3').textContent =
             trigger.dataset.taskTitle;
         modal.querySelector('.content p').textContent =
             trigger.dataset.taskDesc ?? '[description is not set]';
