@@ -15,7 +15,6 @@
                 data-modal-open="#board-create-modal">+ Add board</button>
     </section>
 
-
     <section id="board-collection" class="container">
         <input type="text" name="search" id="searchbar"
         placeholder="What boards would you like to filter...">
@@ -32,6 +31,11 @@
             </x-simple-card>
         </a>
     @endforeach
+    @if (sizeof($boards) == 0)
+        <p class="message">No boards exist. Create some though
+            <a href="#" data-modal-open="#board-create-modal">this form</a>
+        </p>
+    @endif
     </section>
 
     <x-modal id="board-create-modal" title="Register a new board">

@@ -12,6 +12,7 @@
 #searchbar {flex: 0 0 100%}
 
 #board-collection {
+  flex:1;
   flex-direction: row;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -19,4 +20,9 @@
   gap: $gap;
 
   >* { text-decoration: none }
+
+  .message {
+    margin: auto;
+    font-size: 1.2rem;
+  }
 }
