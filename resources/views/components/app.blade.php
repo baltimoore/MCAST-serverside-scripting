@@ -24,6 +24,19 @@
     <!-- Navbar -->
     <x-navbar></x-navbar>
 
+@if (session('success'))
+    <div class="container notification yes"
+         role="status" aria-live="polite">
+        {{ session('success') }}
+    </div>
+@endif
+@if (session('failure'))
+    <div class="container notification no"
+         role="status" aria-live="polite">
+        {{ session('failure') }}
+    </div>
+@endif
+
     <!-- Main Content Area -->
     <main class="container">
         {{ $slot }}
