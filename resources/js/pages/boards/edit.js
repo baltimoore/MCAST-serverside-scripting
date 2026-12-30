@@ -83,7 +83,7 @@ document.querySelectorAll('.col-ctrl .btn[data-col-switch]').forEach((trigger) =
 
 // link deletion buttons
 document.querySelectorAll('.btn.delete').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
+    trigger.addEventListener('click', async function (event) {
         // even though all of them are regular buttons, doesn't hurt
         event.preventDefault();
 
@@ -97,15 +97,26 @@ document.querySelectorAll('.btn.delete').forEach((trigger) => {
         form.querySelector('[name="objName"]').value = objName;
         form.querySelector('[name="objId"]').value = objId;
 
-        const response = form.requestSubmit();
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            });
 
-        if (response.ok || response.status == 204) {
-            // successfully deleted, allow the redirect issued by Laravel
-            window.location.assign(response.url);
-            return;
+            if (response.ok || response.status == 204) {
+                // successfully deleted, allow the redirect issued by Laravel
+                window.location.assign(response.url);
+                return;
+            }
+
+            // we had an error???
+            console.log(response.json());
+        } catch (error) {
+            console.log(error);
         }
-
-        // we had an error???
-        console.log(response.json());
     });
 });

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -39,14 +41,24 @@ class BoardController extends Controller
      * CREATE METHODS
      */
 
-    public function store_board(Request $request) {
+    public function store_board(Request $request) : JsonResponse|RedirectResponse
+    {
         $request->validate([
             'title' => ['required', 'string', 'max:255'],
         ]);
         $validated = $request->only(['title']);
 
         $newBoard = Board::create($validated);
-        return redirect()->route('boards.kanban', $newBoard->id);
+
+        $message = "Board successfully created!";
+        if ($request->ajax()) {
+            return response()->json([
+                'message' => $message,
+                'redirect' => route('boards.kanban', $newBoard->id)
+            ]);
+        }
+        return redirect()->route('boards.kanban', $newBoard->id)
+            ->with('success', $message);
     }
 
     public function store_column(int $boardId, Request $request) {

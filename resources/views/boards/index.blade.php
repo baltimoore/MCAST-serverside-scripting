@@ -39,7 +39,7 @@
     </section>
 
     <x-modal id="board-create-modal" title="Register a new board">
-        <form action="{{ route('boards.store_board') }}" method="post">
+        <form action="{{ route('boards.store_board') }}" method="post" data-ajax>
             @csrf
             <div class="content">
                 <div class="notification no" hidden>This is an error message box</div>

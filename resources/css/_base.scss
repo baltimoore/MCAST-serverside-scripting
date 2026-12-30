@@ -59,6 +59,8 @@ a { color: $color-brand-b }
   }
 }
 
+#flash-message[hidden] { display:none }
+
 /* stolen utility classes from Tailwind and Bootstrap */
 .container {
   display: flex;
