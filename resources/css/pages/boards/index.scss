@@ -9,15 +9,15 @@
   .btn { font-weight:bold }
 }
 
-#searchbar {flex: 0 0 100%}
+#searchbar {grid-column: 1 / -1;}
 
 #board-collection {
-  flex:1;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: left;
+  display: grid;
+  $card-size:15rem;
+  grid-template-columns: repeat(auto-fill, minmax(min($card-size, 100%), $card-size));
   gap: $gap;
+  align-content: start;
+  justify-content: space-between;
 
   >* { text-decoration: none }
 

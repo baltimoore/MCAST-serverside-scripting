@@ -15,7 +15,7 @@
                 data-modal-open="#board-create-modal">+ Add board</button>
     </section>
 
-    <section id="board-collection" class="container">
+    <section id="board-collection">
         <input type="text" name="search" id="searchbar"
         placeholder="What boards would you like to filter...">
 
